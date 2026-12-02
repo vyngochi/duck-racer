@@ -1,0 +1,19 @@
+{
+  "name": "duck-racer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "tunnel": "node --env-file=.env server.js",
+    "test": "node bots.js",
+    "import": "node import-csv.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.0"
+  }
+}

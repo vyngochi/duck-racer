@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Duck Racer - Host</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Montserrat:wght@500;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/ducks/01.png">
+  <link rel="preload" as="image" href="assets/bg/bac.webp">
+  <link rel="preload" as="image" href="assets/bg/trung.webp">
+  <link rel="preload" as="image" href="assets/bg/nam.webp">
+  <style>
+    body {
+      overflow-x: hidden;
+    }
+
+    .view {
+      padding: 22px 36px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 46px;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .logo .dk {
+      width: 70px;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    .pill {
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 20px;
+      font: 800 24px var(--display);
+      box-shadow: 0 5px 0 rgba(52, 64, 107, .12);
+      white-space: nowrap;
+    }
+
+    .pill small {
+      font: 700 15px var(--font);
+      color: var(--ink-soft);
+    }
+
+    .pill .ic {
+      margin-right: 2px;
+    }
+
+    h3 {
+      font: 800 24px var(--display);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 .ic {
+      font-size: 1.1em;
+    }
+
+    .title .ic {
+      vertical-align: -.1em;
+    }
+
+    /* ---------- sảnh chờ ---------- */
+    /* khung cố định 1000px cao (trang tự thu nhỏ theo màn chiếu) để bố cục lấp đầy màn hình */
+    #lobby.view { height: 1000px; flex-direction: column; padding: 18px 36px 26px; }
+    #lobby.view.on { display: flex; }
+    /* nền phong cảnh đường đua miền Bắc, phủ mờ dần xuống dưới cho dễ đọc */
+    #lobby::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(233, 248, 255, .05) 0%, rgba(240, 250, 255, .35) 20%, rgba(250, 250, 240, .9) 36%, rgba(255, 248, 225, .96) 100%),
+        url(assets/bg/bac.webp) center top / cover no-repeat;
+    }
+    #lobby .top { margin-bottom: 18px; }
+    #lobby .logo { font-size: 56px; }
+    #lobby .logo .dk { width: 86px; }
+    #lobby .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 430px 1fr; gap: 26px; }
+
+    .join-card { display: flex; flex-direction: column; align-items: center; padding: 22px 26px; background: rgba(255, 255, 255, .95); }
+    .join-card h2 { margin: 0; font: 800 32px var(--display); }
+    .join-card .hint { margin: 0 0 14px; color: var(--ink-soft); font-weight: 700; font-size: 15px; }
+    .qr-frame { padding: 12px; border-radius: 26px; background: #fff; border: 4px dashed var(--duck); }
+    #qr { width: 290px; height: 290px; display: block; border-radius: 12px; }
+    .codebox { text-align: center; margin-top: 16px; }
+    .codebox small { font-weight: 800; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); }
+    #code { display: flex; justify-content: center; gap: 8px; margin: 6px 0 10px; }
+    #code .digit { width: 54px; height: 72px; display: grid; place-items: center; background: #fff; border: 3px solid #e3ecf7; border-bottom: 6px solid var(--duck-d); border-radius: 14px; font: 800 50px/1 var(--display); color: var(--ink); }
+    .reset-btn { border: 0; color: var(--ink); cursor: pointer; }
+    .reset-btn:hover { background: #fff6cf; }
+    #url { border: 0; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; background: #f2f7fd; border-radius: 999px; padding: 4px 14px; color: var(--ink-soft); font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    #url:hover { background: #fff6cf; color: var(--ink); }
+    #url .copy { background: var(--duck); color: var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 12px; white-space: nowrap; }
+    .steps { list-style: none; padding: 0; margin: auto 0 0; width: 100%; display: grid; gap: 8px; }
+    .steps li { display: flex; align-items: center; gap: 12px; background: #f2f9ff; border-radius: 16px; padding: 10px 14px; font-weight: 700; font-size: 16px; }
+    .steps b { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--duck); display: grid; place-items: center; font: 800 19px var(--display); }
+
+    .right-col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+    .pond-card { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px 22px 22px; background: rgba(255, 255, 255, .95); }
+    .pond-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .pond-head h3 { margin: 0; font-size: 32px; }
+    .pond-head .num { min-width: 56px; text-align: center; background: var(--duck); border-radius: 999px; padding: 0 18px; }
+    .pond-head .sub { color: var(--ink-soft); font-weight: 700; font-size: 15px; }
+    #start { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; padding: 14px 34px; }
+    #start:not(:disabled) { animation: hint 1.6s ease-in-out infinite; }
+    #start:disabled { opacity: 1; background: #e8edf5; border-bottom-color: #cfd8e6; color: var(--ink-soft); }
+    /* sân cỏ, hàng rào tre lấy từ dải dưới cùng của ảnh nền đường đua */
+    #pond {
+      position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 24px; border: 4px solid #fff;
+      padding: 20px 20px 96px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 6px;
+      background:
+        radial-gradient(ellipse at 18% 28%, rgba(255, 255, 255, .45) 0 46px, transparent 48px),
+        radial-gradient(ellipse at 78% 55%, rgba(255, 255, 255, .3) 0 66px, transparent 68px),
+        linear-gradient(170deg, #e2f8d2, #a8e094);
+    }
+    #pond::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 86px; pointer-events: none; background: url(assets/bg/bac.webp) left bottom / 3056px 955px repeat-x; }
+    #pond .empty { margin: auto; display: grid; justify-items: center; gap: 8px; text-align: center; color: #3f7a3a; font-weight: 800; font-size: 22px; }
+    #pond .empty .dk { width: 150px; }
+    #pond .empty .arrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .9); color: var(--ink); border-radius: 999px; padding: 6px 18px; font-size: 16px; animation: nudge 1.2s ease-in-out infinite; }
+    @keyframes nudge { 50% { transform: translateX(-10px); } }
+    .pduck { width: 112px; text-align: center; animation: pop .35s ease-out; }
+    .pduck .dk { width: 96px; margin: 0 auto -2px; }
+    /* sân đông thì thu nhỏ vịt để không bị hàng rào che (8 / 10 / 12 vịt mỗi hàng; đã thử với 30, 35, 60 người) */
+    #pond.many .pduck { width: 92px; }
+    #pond.many .pduck .dk { width: 78px; }
+    #pond.crowd .pduck { width: 74px; }
+    #pond.crowd .pduck .dk { width: 54px; }
+    #pond.many .pduck span, #pond.crowd .pduck span { font-size: 12px; padding: 1px 7px; }
+    .pduck span { display: inline-block; max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #fff; border-radius: 999px; padding: 1px 10px; font-weight: 800; font-size: 13px; box-shadow: 0 3px 0 rgba(52, 64, 107, .12); }
+
+    .powers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .power { display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, .95); border-radius: 20px; padding: 12px 14px; box-shadow: 0 5px 0 rgba(52, 64, 107, .10); }
+    .power .em { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); }
+    .power img { width: 46px; height: 46px; object-fit: contain; }
+    .power b { display: block; font: 800 19px var(--display); color: var(--c); }
+    .power span { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ---------- đua ---------- */
+    #race.view {
+      padding: 14px 36px;
+    }
+
+    #race .top {
+      margin-bottom: 10px;
+    }
+
+    .timebar {
+      height: 14px;
+      background: rgba(255, 255, 255, .8);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 0 12px;
+    }
+
+    #tbar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mint), var(--duck));
+      transition: width .5s linear;
+    }
+
+    #timer {
+      font-size: 34px;
+      padding: 4px 24px;
+    }
+
+    #sprint {
+      display: none;
+      font: 800 26px var(--display);
+      color: #fff;
+      background: #ff5d73;
+      border-radius: 999px;
+      padding: 6px 20px;
+      animation: pulse .8s ease-in-out infinite;
+    }
+
+    #sprint .ic,
+    #timer .ic {
+      color: inherit;
+    }
+
+    body.sprint #sprint {
+      display: block;
+    }
+
+    body.sprint #timer {
+      background: #ff5d73;
+      color: #fff;
+      animation: pulse .8s ease-in-out infinite;
+    }
+
+    body.sprint #tbar {
+      background: #ff5d73;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    /* khung đua: nền 1528x955 canh đáy; đường đất bắt đầu ở y=230, 10 làn x 54px, hàng rào 86px */
+    .scene {
+      --rt: 230px;
+      --lh: 54px;
+      position: relative;
+      height: 856px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 0 rgba(52, 64, 107, .12);
+      background: #f59a48;
+    }
+
+    /* nền 3056x955 lặp ngang liền mạch; JS dịch background-position-x theo camera */
+    .scene .bg {
+      position: absolute;
+      inset: 0;
+      background: 0 100% / 3056px 955px repeat-x;
+      opacity: 0;
+      transition: opacity 1.4s ease, background-position .5s linear;
+    }
+
+    .scene .bg.on {
+      opacity: 1;
+    }
+
+    .lanes {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--rt);
+      height: calc(var(--lh) * 10);
+      background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 3px), rgba(255, 255, 255, .7) calc(var(--lh) - 3px) var(--lh));
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
+      mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
+      transition: -webkit-mask-position .5s linear, mask-position .5s linear;
+    }
+
+    .edges {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--rt) - 3px);
+      height: calc(var(--lh) * 10 + 6px);
+      border-top: 5px solid rgba(255, 255, 255, .9);
+      border-bottom: 5px solid rgba(255, 255, 255, .9);
+    }
+
+    .startline {
+      position: absolute;
+      top: var(--rt);
+      height: calc(var(--lh) * 10);
+      left: 134px;
+      width: 7px;
+      background: rgba(255, 255, 255, .9);
+      border-radius: 4px;
+      transition: left .5s linear;
+    }
+
+    #finish {
+      position: absolute;
+      top: calc(var(--rt) - 64px);
+      left: 90.5%;
+      width: 34px;
+      height: calc(var(--lh) * 10 + 64px);
+      z-index: 5;
+      opacity: 0;
+      transform: translateX(300px);
+      transition: transform 1.1s cubic-bezier(.2, .9, .3, 1.15), opacity .5s;
+    }
+
+    #finish.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    #finish .band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 64px;
+      bottom: 0;
+      border-radius: 5px;
+      background: repeating-conic-gradient(#34406b 0 25%, #fff 0 50%) 0 0 / 17px 17px;
+      box-shadow: 0 0 0 3px #fff;
+    }
+
+    #finish .arch {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #ff5d73;
+      color: #fff;
+      font: 800 30px/1.2 var(--display);
+      padding: 4px 22px;
+      border-radius: 14px;
+      border: 3px solid #fff;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, .15);
+    }
+
+    #runners {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* mỗi vịt giữ 1 làn; left = vị trí trên đường, top = mép dưới làn (chân vịt) */
+    .runner {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -100%);
+      transition: left .5s linear;
+      pointer-events: none;
+    }
+
+    .runner .dk {
+      width: calc(120px * var(--s, 1));
+    }
+
+    .tag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: -6px;
+      max-width: 230px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, .95);
+      border-radius: 999px;
+      padding: 2px 11px 2px 3px;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 3px 0 rgba(52, 64, 107, .2);
+      transition: box-shadow .3s;
+    }
+
+    .tag .rk {
+      flex: none;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: #fff;
+      font: 800 15px var(--display);
+    }
+
+    .tag .nm {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+    }
+
+    .tag .sc {
+      color: var(--mint-d);
+      font: 800 16px var(--display);
+    }
+
+    .tag .fire {
+      display: inline-flex;
+      align-items: center;
+      color: #ff7a1c;
+      font: 800 14px var(--display);
+    }
+
+    .tag .crown {
+      display: none;
+    }
+
+    .runner.first .tag {
+      background: var(--duck);
+    }
+
+    .runner.first .rk {
+      background: #f0a500;
+    }
+
+    .runner.first .crown {
+      display: inline-block;
+    }
+
+    /* bị bỏ quá xa: vịt chạy ra khỏi màn hình, chỉ còn tên + mũi tên ghim ở mép trái */
+    .runner .dk {
+      transition: opacity .4s, translate .4s;
+    }
+
+    .runner.behind {
+      transform: translate(0, -100%);
+    }
+
+    .runner.behind .dk {
+      opacity: 0;
+      translate: -120% 0;
+    }
+
+    .runner.behind .tag {
+      padding-left: 9px;
+      background: rgba(255, 255, 255, .85);
+    }
+
+    .runner.behind .tag .rk,
+    .runner.behind .tag .sc,
+    .runner.behind .tag .fire,
+    .runner.behind .tag .crown {
+      display: none;
+    }
+
+    .tag .back {
+      display: none;
+      color: #e0476b;
+    }
+
+    .runner.behind .tag .back {
+      display: inline-block;
+    }
+
+    /* vừa băng qua vạch đích: nhãn sáng vàng */
+    .runner.crossed .tag {
+      background: var(--duck);
+      box-shadow: 0 0 0 4px #fff, 0 0 22px rgba(255, 200, 60, .9);
+    }
+
+    .runner.up .tag {
+      box-shadow: 0 0 0 4px var(--mint), 0 3px 0 rgba(52, 64, 107, .2);
+    }
+
+    .stage-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .93);
+      border-radius: 999px;
+      padding: 6px 20px;
+      font: 800 22px var(--display);
+      box-shadow: 0 4px 0 rgba(52, 64, 107, .15);
+    }
+
+    .stage-banner {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      background: rgba(52, 64, 107, .88);
+      color: #fff;
+      font: 800 46px var(--display);
+      padding: 8px 40px;
+      border-radius: 999px;
+      border: 4px solid #fff;
+      transform: translate(-50%, -50%);
+    }
+
+    .stage-banner.go {
+      animation: banner 3s ease forwards;
+    }
+
+    @keyframes banner {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.6);
+      }
+
+      12% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+
+      20%,
+      80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -80%) scale(1);
+      }
+    }
+
+    #feed {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 470px;
+      z-index: 20;
+      display: grid;
+      gap: 6px;
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, .93);
+      border-radius: 18px;
+      padding: 4px 14px 4px 6px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      box-shadow: 0 4px 0 rgba(52, 64, 107, .15);
+      animation: pop .3s ease-out;
+    }
+
+    .feed-item img {
+      width: 38px;
+      height: 38px;
+      flex: none;
+    }
+
+    .feed-item:first-child {
+      background: #fff3c4;
+    }
+
+    #chase {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      height: 68px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 4px 6px;
+      overflow: hidden;
+    }
+
+    #chase:not(:has(.chip:not(.label))) {
+      display: none;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 30px;
+      background: rgba(255, 255, 255, .92);
+      border-radius: 999px;
+      padding: 0 10px 0 2px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 2px 0 rgba(52, 64, 107, .15);
+    }
+
+    .chip .dk {
+      width: 28px;
+      flex: none;
+    }
+
+    .chip .dk::after {
+      display: none;
+    }
+
+    .chip .r {
+      color: var(--ink-soft);
+    }
+
+    .chip .s {
+      color: var(--mint-d);
+    }
+
+    .chip.label {
+      background: var(--ink);
+      color: #fff;
+      padding: 0 12px;
+      gap: 6px;
+    }
+
+    /* tuyên dương vịt mới lên top 1 */
+    #leader {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      place-items: center;
+      pointer-events: none;
+      background: rgba(32, 40, 72, .6);
+    }
+
+    #leader.show {
+      display: grid;
+      animation: lead-in 2.6s ease forwards;
+    }
+
+    @keyframes lead-in {
+      0% {
+        opacity: 0;
+      }
+
+      10%,
+      82% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    #leader .stage {
+      position: relative;
+      width: 520px;
+      height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    #leader .rays {
+      position: absolute;
+      inset: -140px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(rgba(255, 214, 80, .55) 0 9deg, transparent 9deg 22deg);
+      -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%);
+      mask: radial-gradient(circle, #000 18%, transparent 68%);
+      animation: spin 9s linear infinite;
+    }
+
+    #leader .halo {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 247, 200, .95) 0 30%, rgba(255, 210, 63, .6) 52%, transparent 70%);
+      animation: halo 1.1s ease-in-out infinite alternate;
+    }
+
+    #leader .who {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      animation: pop .5s cubic-bezier(.2, .9, .3, 1.4);
+    }
+
+    #leader .who .crown {
+      font-size: 90px;
+      margin-bottom: -26px;
+      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .2));
+      animation: bob 1s ease-in-out infinite;
+    }
+
+    #leader .who .dk {
+      width: 270px;
+      filter: drop-shadow(0 0 18px rgba(255, 236, 150, .95));
+    }
+
+    #leader .nm {
+      margin-top: 2px;
+      font: 800 64px/1.1 var(--display);
+      color: #fff;
+      text-shadow: 0 4px 0 #f0a500, 0 8px 18px rgba(0, 0, 0, .35);
+      max-width: 900px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #leader .sub {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--duck);
+      color: var(--ink);
+      font: 800 30px var(--display);
+      padding: 4px 28px;
+      border-radius: 999px;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, .2);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes halo {
+      from {
+        transform: scale(.9);
+        opacity: .75;
+      }
+
+      to {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    /* hoán đổi: 2 vịt chạy vòng cung băng qua nhau để đổi chỗ */
+    #swapfx {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      place-items: center;
+      pointer-events: none;
+      background: rgba(32, 40, 72, .62);
+    }
+
+    #swapfx.show {
+      display: grid;
+      animation: lead-in 2.8s ease forwards;
+    }
+
+    #swapfx .stage {
+      position: relative;
+      width: 900px;
+      height: 520px;
+    }
+
+    #swapfx .rays {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 1000px;
+      height: 1000px;
+      margin: -500px 0 0 -500px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(rgba(160, 130, 255, .5) 0 9deg, transparent 9deg 22deg);
+      -webkit-mask: radial-gradient(circle, #000 14%, transparent 62%);
+      mask: radial-gradient(circle, #000 14%, transparent 62%);
+      animation: spin 7s linear infinite reverse;
+    }
+
+    #swapfx .title {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font: 800 76px/1 var(--display);
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 5px 0 #8a63d2, 0 10px 20px rgba(0, 0, 0, .35);
+      animation: pop .45s cubic-bezier(.2, .9, .3, 1.4);
+    }
+
+    #swapfx .mid {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 120px;
+      height: 120px;
+      margin: -60px 0 0 -60px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #fff 0 45%, #cdb6ff 46% 100%);
+      border: 5px solid #fff;
+      box-shadow: 0 0 40px rgba(205, 182, 255, .95);
+      color: #8a63d2;
+      font-size: 76px;
+      animation: swap-spin 1.4s .35s cubic-bezier(.5, 0, .3, 1) both;
+    }
+
+    #swapfx .p {
+      position: absolute;
+      top: 140px;
+      width: 300px;
+      display: grid;
+      justify-items: center;
+    }
+
+    #swapfx .p.a {
+      left: 40px;
+      animation: swap-a 1.4s .35s cubic-bezier(.6, -.25, .35, 1.25) forwards;
+    }
+
+    #swapfx .p.b {
+      right: 40px;
+      animation: swap-b 1.4s .35s cubic-bezier(.6, -.25, .35, 1.25) forwards;
+    }
+
+    #swapfx .p.b .dk {
+      transform: scaleX(-1);
+    }
+
+    /* vịt bên phải quay mặt về giữa */
+    #swapfx .p .dk {
+      width: 230px;
+      filter: drop-shadow(0 0 16px rgba(205, 182, 255, .95));
+    }
+
+    #swapfx .p .nm {
+      margin-top: -4px;
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background: #fff;
+      color: var(--ink);
+      font: 800 34px/1.2 var(--display);
+      padding: 2px 24px;
+      border-radius: 999px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, .2);
+    }
+
+    #swapfx .p.a .nm {
+      box-shadow: 0 0 0 4px #ffd23f, 0 5px 0 rgba(0, 0, 0, .2);
+    }
+
+    @keyframes swap-a {
+      50% {
+        transform: translate(260px, -70px) scale(.85);
+      }
+
+      100% {
+        transform: translate(520px, 0);
+      }
+    }
+
+    @keyframes swap-b {
+      50% {
+        transform: translate(-260px, 90px) scale(1.1);
+      }
+
+      100% {
+        transform: translate(-520px, 0);
+      }
+    }
+
+    @keyframes swap-spin {
+      from {
+        transform: rotate(0) scale(.6);
+      }
+
+      60% {
+        transform: rotate(200deg) scale(1.15);
+      }
+
+      to {
+        transform: rotate(180deg) scale(1);
+      }
+    }
+
+    #cd {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(52, 64, 107, .72);
+      color: #fff;
+      font: 800 280px var(--display);
+      z-index: 50;
+      text-shadow: 0 10px 0 rgba(0, 0, 0, .2);
+    }
+
+    /* ---------- kết thúc ---------- */
+    #end {
+      position: relative;
+    }
+
+    #end h1 {
+      text-align: center;
+      font-size: 58px;
+      margin: 0;
+    }
+
+    #podium {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 26px;
+      margin-top: 10px;
+    }
+
+    .pod {
+      text-align: center;
+      width: 270px;
+    }
+
+    .pod .dk {
+      width: 190px;
+      margin: 0 auto 4px;
+    }
+
+    .pod.r0 .dk {
+      width: 230px;
+    }
+
+    .pod .step {
+      border-radius: 24px 24px 0 0;
+      display: grid;
+      place-items: center;
+      font: 800 72px var(--display);
+      color: #fff;
+      border: 4px solid #fff;
+      border-bottom: 0;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, .15);
+    }
+
+    .pod.r0 .step {
+      background: linear-gradient(#ffd23f, #f0a500);
+    }
+
+    .pod.r1 .step {
+      background: linear-gradient(#cfd6e4, #98a3bd);
+    }
+
+    .pod.r2 .step {
+      background: linear-gradient(#f0b27a, #c97b3d);
+    }
+
+    .pod .pn {
+      font: 800 30px var(--display);
+    }
+
+    .pod .ps {
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    #awards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .award {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 0 rgba(52, 64, 107, .10);
+    }
+
+    .award .dk {
+      width: 74px;
+      flex: none;
+    }
+
+    .award .t {
+      font: 800 18px var(--display);
+    }
+
+    .award .n {
+      font-weight: 800;
+    }
+
+    .award .v {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .endbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 18px;
+      border-radius: 3px;
+      z-index: 4;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section id="lobby" class="view on">
+    <div class="top">
+      <h1 class="logo title"><span id="logoDuck"></span>Duck Racer</h1>
+      <span class="spacer"></span>
+      <span class="pill"><svg class="ic blue">
+          <use href="icons.svg#i-timer" />
+        </svg> <span id="minutes">4</span> phút</span>
+      <span class="pill"><svg class="ic purple">
+          <use href="icons.svg#i-question" />
+        </svg> <span id="qcount">0</span> câu hỏi</span>
+      <button class="pill reset-btn">↻ Làm mới phòng</button>
+      <button class="sound-btn"></button>
+    </div>
+    <div class="cols">
+      <div class="card join-card">
+        <h2>Tham gia ngay!</h2>
+        <p class="hint">Dùng điện thoại quét mã bên dưới</p>
+        <div class="qr-frame"><img id="qr" alt="Mã QR vào phòng"></div>
+        <div class="codebox"><small>Mã phòng</small>
+          <div id="code"></div>
+          <button id="url" title="Bấm để copy link vào phòng"></button>
+        </div>
+        <ol class="steps">
+          <li><b>1</b>Quét QR hoặc nhập mã phòng</li>
+          <li><b>2</b>Đặt tên và chọn nhân vật vịt</li>
+          <li><b>3</b>Trả lời đúng và nhanh để chạy lên!</li>
+        </ol>
+      </div>
+      <div class="right-col">
+        <div class="card pond-card">
+          <div class="pond-head">
+            <h3><svg class="ic mint"><use href="icons.svg#i-users-three" /></svg> Sân chờ <span class="num" id="count">0</span></h3>
+            <span class="sub">vịt đã vào sân</span>
+            <span class="spacer"></span>
+            <button id="start" class="btn" disabled><svg class="ic"><use href="icons.svg#i-flag-checkered" /></svg><span id="startLabel">Chờ người chơi…</span></button>
+          </div>
+          <div id="pond"></div>
+        </div>
+        <div class="powers">
+          <div class="power" style="--c:#d98e00;--bg:#fff1c2"><span class="em"><img src="assets/chests/1.webp" alt=""></span>
+            <div><b>Rương kho báu</b><span>Chọn 1 trong 3 rương, cẩn thận rương xui -10% điểm</span></div>
+          </div>
+          <div class="power" style="--c:#e0477b;--bg:#ffe3ec"><span class="em"><img src="assets/items/steal.webp" alt=""></span>
+            <div><b>Lấy điểm</b><span>Lấy 10% điểm của vịt trên</span></div>
+          </div>
+          <div class="power" style="--c:#7c55cc;--bg:#ece4ff"><span class="em"><img src="assets/items/swap.webp" alt=""></span>
+            <div><b>Hoán đổi</b><span>Đổi điểm với vịt phía trên</span></div>
+          </div>
+          <div class="power" style="--c:#2f9e6a;--bg:#dcf6e8"><span class="em"><img src="assets/items/shield.webp" alt=""></span>
+            <div><b>Khiên</b><span>Chặn một lần bị cướp hoặc hoán đổi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="race" class="view">
+    <div class="top">
+      <span class="title" style="font-size:40px">Duck Racer</span>
+      <span class="pill"><svg class="ic mint">
+          <use href="icons.svg#i-users-three" />
+        </svg> <span id="total">0</span> <small>vịt</small></span>
+      <span class="pill"><svg class="ic blue">
+          <use href="icons.svg#i-check-circle" />
+        </svg> <span id="answered">0</span> <small>câu đã trả lời</small></span>
+      <span class="pill"><svg class="ic pink">
+          <use href="icons.svg#i-target" />
+        </svg> <span id="acc">0</span>% <small>đúng</small></span>
+      <span class="spacer"></span>
+      <span id="sprint"><svg class="ic">
+          <use href="icons.svg#i-fire" />
+        </svg> NƯỚC RÚT!</span>
+      <span class="pill" id="timer"><svg class="ic blue">
+          <use href="icons.svg#i-timer" />
+        </svg> <span id="left">4:00</span></span>
+      <button class="sound-btn"></button>
+    </div>
+    <div class="timebar">
+      <div id="tbar" style="width:100%"></div>
+    </div>
+    <div class="scene">
+      <div class="bg on" style="background-image:url(assets/bg/bac.webp)"></div>
+      <div class="bg" style="background-image:url(assets/bg/trung.webp)"></div>
+      <div class="bg" style="background-image:url(assets/bg/nam.webp)"></div>
+      <div class="lanes"></div>
+      <div class="edges"></div>
+      <div class="startline"></div>
+      <div id="finish">
+        <div class="arch">ĐÍCH</div>
+        <div class="band"></div>
+      </div>
+      <div id="runners"></div>
+      <div class="stage-tag"><svg class="ic blue">
+          <use href="icons.svg#i-person-simple-run" />
+        </svg><span id="stageName"></span></div>
+      <div class="stage-banner" id="stageBanner"></div>
+      <div id="feed"></div>
+      <div id="chase"><span class="chip label"><svg class="ic">
+            <use href="icons.svg#i-person-simple-run" />
+          </svg>Đang đuổi theo</span></div>
+    </div>
+  </section>
+
+  <section id="end" class="view">
+    <h1 class="title"><svg class="ic gold">
+        <use href="icons.svg#i-trophy" />
+      </svg> Về đích!</h1>
+    <div id="podium"></div>
+    <div id="awards"></div>
+    <div class="endbar">
+      <span class="pill"><svg class="ic mint">
+          <use href="icons.svg#i-users-three" />
+        </svg> <span id="eTotal">0</span> <small>vịt</small></span>
+      <span class="pill"><svg class="ic blue">
+          <use href="icons.svg#i-check-circle" />
+        </svg> <span id="eAnswered">0</span> <small>câu</small></span>
+      <span class="pill"><svg class="ic pink">
+          <use href="icons.svg#i-target" />
+        </svg> <span id="eAcc">0</span>% <small>đúng</small></span>
+      <button class="pill reset-btn">↻ Chơi lại phòng này</button>
+      <button id="again" class="btn">Phòng mới</button>
+    </div>
+  </section>
+
+  <div id="leader">
+    <div class="stage">
+      <div class="rays"></div>
+      <div class="halo"></div>
+      <div class="who" id="leaderWho"></div>
+    </div>
+  </div>
+
+  <div id="swapfx">
+    <div class="stage">
+      <div class="rays"></div>
+      <div class="title">HOÁN ĐỔI!</div>
+      <div id="swapPair"></div>
+      <div class="mid"><svg class="ic">
+          <use href="icons.svg#i-arrows-left-right" />
+        </svg></div>
+    </div>
+  </div>
+
+  <div id="cd"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="ducks.js"></script>
+  <script src="sound.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const AWARD_COLOR = { lightning: 'gold', target: 'pink', detective: 'purple', fire: 'fire' };
+    const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry' };
+    const STAGES = ['Chặng 1 · Miền Bắc', 'Chặng 2 · Miền Trung', 'Chặng 3 · Miền Nam'];
+    const FINISH_MS = 5000; // vạch đích chỉ hiện ở 5 giây cuối (3:55 với game 4 phút)
+    const fmt = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const show = v => ['lobby', 'race', 'end'].forEach(x => $('#' + x).classList.toggle('on', x === v));
+    const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    // Tên người chơi luôn đi qua textContent, không bao giờ innerHTML.
+
+    // Bố cục thiết kế cho khung 1600x1000; màn chiếu nhỏ hơn thì thu nhỏ cả trang cho vừa.
+    const fit = () => { document.body.style.zoom = Math.min(1, innerWidth / 1600, innerHeight / 1000); };
+    addEventListener('resize', fit); fit();
+
+    $('#logoDuck').append(duckEl(1));
+    Sound.bind(...document.querySelectorAll('.sound-btn'));
+    Sound.music('lobby'); // phát khi host bấm vào trang lần đầu (luật autoplay của trình duyệt)
+    let lastSfx = 0, lastTick = 0, lobbyShown = false;
+    const sfxEvent = kind => { if (Date.now() - lastSfx > 350) { lastSfx = Date.now(); Sound.sfx(kind); } }; // nhiều sự kiện dồn dập thì chỉ kêu 1 lần
+
+    const socket = io();
+    const ROAD_TOP = 230, LANE_H = 54, runners = new Map(), chips = new Map(), pondDucks = new Map();
+    let gameMs = 240000, stage = -1, freeLanes = [...Array(10).keys()];
+    // Marathon: điểm = quãng đường (1 câu đúng ~150 điểm ~ 120px). Camera đi theo vịt dẫn đầu:
+    // khi vịt dẫn đầu vượt quá 55% khung, nền + vạch làn cuộn lùi thay vì vịt chạy tiếp ra mép phải.
+    const SCENE_W = 1528, START_X = 84, PX_PER_PT = 0.8, LEAD_X = SCENE_W * 0.55, MIN_X = 64, BEHIND_X = 10, LEAD_MIN_X = 300; // BEHIND_X: chỗ ghim tên vịt đã ra khỏi màn; LEAD_MIN_X: vịt dẫn đầu không bao giờ lùi quá vị trí này
+    let camera = 0; // thường chỉ tăng để nền không cuộn ngược; chỉ lùi khi vịt dẫn đầu bị trừ điểm sắp rơi khỏi mép trái
+    // Tuyên dương top 1: tối đa 1 lần / 5 giây; đổi hạng trong lúc chờ thì hết 5 giây tuyên dương người đang dẫn
+    const CHEER_GAP = 5000;
+    let cheeredN = null, lastCheer = 0, cheerT;
+    function cheerLeader(p) {
+      const who = $('#leaderWho'), crown = icon('crown', 'gold crown'), sub = el('div', 'sub');
+      sub.append(icon('trophy', 'gold'), 'vươn lên dẫn đầu!');
+      who.replaceChildren(crown, duckEl(p.skin, 'win'), el('div', 'nm', p.name), sub);
+      const box = $('#leader');
+      box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+      Sound.sfx('leader');
+      clearTimeout(cheerT); cheerT = setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    // Hoán đổi: tối đa 1 lần / 6 giây; 2 màn hiệu ứng không bao giờ cắt ngang nhau
+    // (đang tuyên dương top 1 thì bỏ qua hoán đổi; đang chiếu hoán đổi thì top 1 chờ xong mới hiện)
+    const SWAP_GAP = 6000, skinOf = new Map(); // tên -> nhân vật, cập nhật từ bảng điểm
+    let lastSwapFx = 0, swapT;
+    function swapFx(f) {
+      if ($('#leader').classList.contains('show') || Date.now() - lastSwapFx < SWAP_GAP) return;
+      lastSwapFx = Date.now();
+      const side = (name, cls) => {
+        const d = el('div', 'p ' + cls);
+        d.append(duckEl(skinOf.get(name) || 1, 'run'), el('div', 'nm', name));
+        return d;
+      };
+      $('#swapPair').replaceChildren(side(f.actor, 'a'), side(f.victim, 'b')); // node mới -> animation chạy lại từ đầu
+      const box = $('#swapfx'), mid = box.querySelector('.mid');
+      mid.style.animation = 'none'; void mid.offsetWidth; mid.style.animation = '';
+      box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+      clearTimeout(swapT); swapT = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    socket.on('connect', () => socket.emit('host:create', { origin: location.origin, code: sessionStorage.getItem('code') }, r => {
+      sessionStorage.setItem('code', r.code);
+      gameMs = r.info.minutes * 60000;
+      $('#qr').src = r.qr;
+      $('#code').replaceChildren(...[...r.code].map(d => el('span', 'digit', d))); // mỗi số 1 ô, dễ đọc từ cuối lớp
+      joinUrl = r.url;
+      $('#url').replaceChildren(icon('link'), joinUrl.replace(/^https?:\/\//, '').replace('/play', '​/play'), el('span', 'copy', 'Copy'));
+      $('#minutes').textContent = r.info.minutes;
+      $('#qcount').textContent = r.info.questions;
+      renderLobby(r.players);
+      if (r.state === 'playing') { show('race'); Sound.music('race'); }
+      if (r.state === 'ended') showEnd(r.result);
+    }));
+
+    // ---------- sảnh chờ ----------
+    function renderLobby(list) {
+      $('#count').textContent = list.length;
+      $('#start').disabled = !list.length;
+      $('#startLabel').textContent = list.length ? 'Bắt đầu đua!' : 'Chờ người chơi…';
+      const pond = $('#pond'), seen = new Set();
+      pond.classList.toggle('many', list.length > 32 && list.length <= 40);
+      pond.classList.toggle('crowd', list.length > 40);
+      pond.querySelector('.empty')?.remove();
+      for (const p of list) {
+        seen.add(p.n);
+        const key = p.skin, old = pondDucks.get(p.n);
+        if (old && old.key === key) continue;
+        const d = el('div', 'pduck');
+        d.append(duckEl(p.skin), el('span', '', p.name));
+        old ? old.node.replaceWith(d) : pond.append(d);
+        if (!old && lobbyShown) Sound.sfx('join');
+        pondDucks.set(p.n, { key, node: d });
+      }
+      for (const [n, d] of pondDucks) if (!seen.has(n)) { d.node.remove(); pondDucks.delete(n); }
+      if (!list.length) {
+        const e = el('div', 'empty'), arrow = el('div', 'arrow');
+        arrow.append(icon('arrow-left'), 'Quét mã QR bên trái để vào sân');
+        e.append(duckEl(1), el('div', '', 'Sân đang trống… chờ các bạn nhé!'), arrow);
+        pond.append(e);
+      }
+      lobbyShown = true;
+    }
+    socket.on('lobby', renderLobby);
+    $('#start').onclick = () => socket.emit('host:start');
+
+    socket.on('countdown', ({ startIn }) => {
+      show('race');
+      let n = Math.round(startIn / 1000);
+      const cd = $('#cd'); cd.style.display = 'grid'; cd.textContent = n;
+      Sound.music(null); Sound.sfx('tick');
+      const iv = setInterval(() => {
+        n--;
+        if (n > 0) { cd.textContent = n; Sound.sfx('tick'); return; }
+        clearInterval(iv); cd.style.display = 'none'; banner(STAGES[stage]);
+        Sound.sfx('go'); Sound.music('race');
+      }, 1000);
+    });
+
+    // ---------- đua ----------
+    function banner(text) {
+      const b = $('#stageBanner'); b.textContent = text;
+      b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+    }
+    // 3 chặng chia đều thời gian: Bắc -> Trung -> Nam
+    function setStage(left) {
+      const s = Math.min(2, Math.floor((gameMs - left) / (gameMs / 3)));
+      if (s === stage) return;
+      const first = stage === -1;
+      stage = s;
+      document.querySelectorAll('.scene .bg').forEach((b, i) => b.classList.toggle('on', i === s));
+      $('#stageName').textContent = STAGES[s];
+      if (!first) { banner(STAGES[s]); Sound.sfx('stage'); }
+    }
+
+    function makeRunner(p, lane) {
+      const root = el('div', 'runner'), tag = el('div', 'tag');
+      const rk = el('b', 'rk'), nm = el('span', 'nm', p.name), fire = el('span', 'fire'), sc = el('span', 'sc');
+      tag.append(icon('arrow-left', 'back'), rk, icon('crown', 'gold crown'), nm, fire, sc);
+      const duck = duckEl(p.skin); // đứng yên cho tới khi được cộng điểm
+      root.append(tag, duck);
+      root.style.top = (ROAD_TOP + (lane + 1) * LANE_H - 6) + 'px';
+      root.style.zIndex = 10 + lane; // làn dưới che làn trên
+      root.style.setProperty('--s', (0.9 + lane * 0.012).toFixed(3)); // làn gần to hơn một chút
+      return { root, rk, sc, fire, duck, lane, rank: 99, score: p.score };
+    }
+    // được cộng điểm -> chạy + tung bụi trong lúc tiến lên; bị trừ điểm -> lảo đảo; còn lại đứng yên
+    function flash(R, cls, ms) {
+      const all = ['run', 'boost', 'hit'];
+      R.duck.classList.remove(...all);
+      R.duck.classList.add(...cls.split(' '));
+      clearTimeout(R.flashT);
+      R.flashT = setTimeout(() => R.duck.classList.remove(...all), ms);
+    }
+
+    socket.on('board', b => {
+      $('#left').textContent = fmt(b.left);
+      $('#tbar').style.width = (100 * b.left / gameMs) + '%';
+      const sprint = b.left > 0 && b.left <= 30000;
+      if (sprint && !document.body.classList.contains('sprint')) { Sound.sfx('sprint'); Sound.music('sprint'); }
+      document.body.classList.toggle('sprint', sprint);
+      $('#finish').classList.toggle('show', b.left <= FINISH_MS);
+      const sec = Math.ceil(b.left / 1000);
+      if (b.left > 0 && b.left <= FINISH_MS && sec !== lastTick) { lastTick = sec; Sound.sfx('tick'); } // đếm ngược 5 giây cuối
+      $('#total').textContent = b.total;
+      $('#answered').textContent = b.answered;
+      $('#acc').textContent = pct(b.correct, b.answered);
+      setStage(b.left);
+
+      // top 10 trên đường đua: ai rời top trả làn trước, người mới lấy làn trống thấp nhất
+      for (const p of b.list) skinOf.set(p.name, p.skin);
+      const top = b.list.slice(0, 10), inTop = new Set(top.map(p => p.n));
+      const lead = top[0], now = Date.now();
+      // đang chiếu hoán đổi thì chờ nó xong (các lần cập nhật sau sẽ thử lại), không cắt ngang
+      if (lead && lead.score > 0 && lead.n !== cheeredN && now - lastCheer > CHEER_GAP && b.left > 0 && !$('#swapfx').classList.contains('show')) {
+        cheeredN = lead.n; lastCheer = now;
+        cheerLeader(lead);
+      }
+      const leadPos = START_X + (top[0]?.score || 0) * PX_PER_PT;
+      camera = Math.max(0, Math.min(Math.max(camera, leadPos - LEAD_X), leadPos - LEAD_MIN_X));
+      document.querySelectorAll('.scene .bg').forEach(bg => { bg.style.backgroundPositionX = -camera + 'px'; });
+      const lanes = $('.lanes');
+      lanes.style.setProperty('-webkit-mask-position', `${-camera}px 0`);
+      lanes.style.setProperty('mask-position', `${-camera}px 0`);
+      $('.startline').style.left = (134 - camera) + 'px';
+      for (const [n, R] of runners) if (!inTop.has(n)) { R.root.remove(); freeLanes.push(R.lane); runners.delete(n); }
+      freeLanes.sort((a, z) => a - z);
+      top.forEach((p, i) => {
+        let R = runners.get(p.n);
+        if (!R) { R = makeRunner(p, freeLanes.shift()); runners.set(p.n, R); $('#runners').append(R.root); }
+        if (i < R.rank && R.rank !== 99) { R.root.classList.add('up'); setTimeout(() => R.root.classList.remove('up'), 900); }
+        R.rank = i;
+        R.root.classList.toggle('first', i === 0);
+        R.rk.textContent = i + 1;
+        if (p.score > R.score) flash(R, 'run boost', 900);
+        else if (p.score < R.score) flash(R, 'hit', 900);
+        R.score = p.score;
+        R.sc.textContent = p.score;
+        if (R.streak !== p.streak) { // chỉ vẽ lại khi chuỗi đổi
+          R.streak = p.streak;
+          R.fire.replaceChildren(...(p.streak >= 3 ? [icon('fire', 'fire'), p.streak] : []));
+        }
+        // vị trí trên màn = quãng đường - camera; vịt bị bỏ xa thì dừng ở mép trái
+        const x = START_X + p.score * PX_PER_PT - camera;
+        const behind = x < MIN_X;
+        R.root.style.left = (behind ? BEHIND_X : x) + 'px';
+        R.root.classList.toggle('behind', behind);
+      });
+
+      // hạng 11 trở xuống: chip nhỏ trên hàng rào, giữ node theo người chơi
+      const rest = b.list.slice(10), chase = $('#chase'), keep = new Set();
+      rest.forEach((p, k) => {
+        keep.add(p.n);
+        let C = chips.get(p.n);
+        if (!C) {
+          const root = el('span', 'chip'), r = el('span', 'r'), s = el('span', 's');
+          root.append(r, duckEl(p.skin), el('span', '', p.name), s);
+          C = { root, r, s }; chips.set(p.n, C);
+        }
+        C.r.textContent = k + 11; C.s.textContent = p.score;
+        chase.append(C.root); // append node có sẵn = di chuyển, không tạo lại
+      });
+      for (const [n, C] of chips) if (!keep.has(n)) { C.root.remove(); chips.delete(n); }
+    });
+
+    socket.on('feed', f => {
+      const feed = $('#feed'), item = el('div', 'feed-item'), img = el('img');
+      img.src = `assets/emotes/${EMOTE[f.kind] || 'happy'}.png`; img.alt = '';
+      item.append(img, el('span', '', f.text));
+      feed.prepend(item);
+      sfxEvent(f.kind);
+      if (f.kind === 'swap') swapFx(f);
+      while (feed.children.length > 3) feed.lastChild.remove();
+    });
+
+    // ---------- kết thúc ----------
+    function confetti() {
+      const colors = ['#ffd23f', '#ff9fc2', '#7fdcae', '#a6e1f8', '#cdb6ff', '#ff9f1c'];
+      for (let i = 0; i < 80; i++) {
+        const c = el('div', 'confetti');
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = 2.5 + Math.random() * 2.5 + 's';
+        c.style.animationDelay = Math.random() * 1.5 + 's';
+        document.body.append(c);
+        setTimeout(() => c.remove(), 7000);
+      }
+    }
+    function showEnd(r) {
+      show('end');
+      $('#leader').classList.remove('show');
+      $('#swapfx').classList.remove('show');
+      Sound.music(null); Sound.sfx('finish');
+      document.body.classList.remove('sprint');
+      const H = [280, 200, 140], order = [1, 0, 2]; // 2 - 1 - 3
+      $('#podium').replaceChildren(...order.filter(i => r.top3[i]).map(i => {
+        const p = r.top3[i], d = el('div', 'pod r' + i), step = el('div', 'step', i + 1);
+        step.style.height = H[i] + 'px';
+        d.append(duckEl(p.skin, i === 0 ? 'win' : ''), el('div', 'pn', p.name), el('div', 'ps', p.score + ' điểm'), step);
+        return d;
+      }));
+      $('#awards').replaceChildren(...r.awards.map(a => {
+        const d = el('div', 'award'), txt = el('div');
+        const t = el('div', 't'); t.append(icon(a.icon, AWARD_COLOR[a.icon]), ' ' + a.title);
+        txt.append(t, el('div', 'n', a.player.name), el('div', 'v', a.value));
+        d.append(duckEl(a.player.skin), txt);
+        return d;
+      }));
+      $('#eTotal').textContent = r.total;
+      $('#eAnswered').textContent = r.answered;
+      $('#eAcc').textContent = pct(r.correct, r.answered);
+      confetti();
+    }
+    // hết giờ: top 3 lần lượt chạy băng qua vạch đích (~4 giây) rồi mới hiện bục trao giải
+    const CROSS_GAP = 600, CROSS_MS = 2000, HOLD_MS = 900;
+    function finishRace(r) {
+      if (!$('#race').classList.contains('on')) return showEnd(r);
+      $('#leader').classList.remove('show');
+      $('#swapfx').classList.remove('show');
+      $('#finish').classList.add('show');
+      Sound.music(null);
+      for (const R of runners.values()) { clearTimeout(R.flashT); R.duck.classList.remove('run', 'boost', 'hit'); }
+      const racers = r.top3.map(p => runners.get(p.n)).filter(Boolean);
+      racers.forEach((R, i) => setTimeout(() => {
+        R.root.classList.remove('behind');
+        R.root.style.transition = `left ${CROSS_MS}ms cubic-bezier(.45, 0, .7, 1)`;
+        R.root.style.left = (SCENE_W + 160) + 'px'; // chạy ra khỏi mép phải, băng qua vạch đích ở ~90%
+        R.duck.classList.add('run', 'boost');
+        setTimeout(() => { R.root.classList.add('crossed'); Sound.sfx(i === 0 ? 'leader' : 'correct'); }, CROSS_MS * 0.78);
+      }, i * CROSS_GAP));
+      setTimeout(() => showEnd(r), (racers.length - 1) * CROSS_GAP + CROSS_MS + HOLD_MS);
+    }
+    socket.on('end', finishRace);
+    // copy link vào phòng (đã kèm mã); http qua IP LAN không có clipboard API -> hiện hộp để tự copy
+    let joinUrl = '';
+    $('#url').onclick = async () => {
+      try { await navigator.clipboard.writeText(joinUrl); } catch { return prompt('Copy link vào phòng:', joinUrl); }
+      const tag = $('#url .copy'); tag.textContent = 'Đã copy!';
+      setTimeout(() => tag.textContent = 'Copy', 1500);
+    };
+    document.querySelectorAll('.reset-btn').forEach(b => b.onclick = () => {
+      if (confirm('Làm mới phòng? Tất cả người chơi và điểm sẽ bị xoá, mã phòng giữ nguyên.')) socket.emit('host:reset');
+    });
+    socket.on('reset', () => location.reload()); // tải lại để xoá sạch bảng đua cũ; mã phòng vẫn giữ trong sessionStorage
+    $('#again').onclick = () => { sessionStorage.removeItem('code'); location.reload(); };
+  </script>
+</body>
+
+</html>
