@@ -9,10 +9,10 @@ const { cleanSkin } = require("./public/ducks.js");
 
 const QUESTIONS = require("./questions.json");
 const PORT = +process.env.PORT || 3000;
-const GAME_MS = +process.env.GAME_MS || 240000;
+const GAME_MS = +process.env.GAME_MS || 180000;
 const COUNTDOWN_MS = 3000,
   MAX_PLAYERS = 60;
-// rương: sau mỗi rương phải đúng thêm CHEST_GAP câu mới có thể gặp lại, rồi mỗi câu đúng có CHEST_CHANCE khả năng (~2-3 rương / người / ván 4 phút)
+// rương: sau mỗi rương phải đúng thêm CHEST_GAP câu mới có thể gặp lại, rồi mỗi câu đúng có CHEST_CHANCE khả năng (~2-3 rương / người / ván 3 phút)
 const CHEST_CHANCE = 0.25,
   CHEST_GAP = 3;
 
@@ -51,6 +51,7 @@ const pub = (p) => ({
   skin: p.skin,
   score: p.score,
   streak: p.streak,
+  shield: !!p.shield,
 });
 const leftMs = (room) =>
   Math.max(0, Math.min(GAME_MS, room.endsAt - Date.now()));
@@ -164,7 +165,7 @@ function tickBoard(room) {
     correct: room.correct,
     list: list.map(pub),
   });
-  const top = list.slice(0, 8).map(pub); // bảng xếp hạng trên máy người chơi: điện thoại lấy 4, laptop lấy 8
+  const top = list.slice(0, 8).map(pub); // bảng xếp hạng trên máy người chơi: điện thoại và laptop đều lấy 8
   list.forEach(
     (p, i) =>
       p.sid &&
@@ -175,6 +176,7 @@ function tickBoard(room) {
           rank: i + 1,
           total: list.length,
           left,
+          shield: !!p.shield,
           top,
         }),
   );

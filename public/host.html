@@ -1081,7 +1081,7 @@
         </svg> NƯỚC RÚT!</span>
       <span class="pill" id="timer"><svg class="ic blue">
           <use href="icons.svg#i-timer" />
-        </svg> <span id="left">4:00</span></span>
+        </svg> <span id="left">3:00</span></span>
       <button class="sound-btn"></button>
     </div>
     <div class="timebar">
@@ -1160,7 +1160,7 @@
     const AWARD_COLOR = { lightning: 'gold', target: 'pink', detective: 'purple', fire: 'fire' };
     const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry' };
     const STAGES = ['Chặng 1 · Miền Bắc', 'Chặng 2 · Miền Trung', 'Chặng 3 · Miền Nam'];
-    const FINISH_MS = 5000; // vạch đích chỉ hiện ở 5 giây cuối (3:55 với game 4 phút)
+    const FINISH_MS = 5000; // vạch đích chỉ hiện ở 5 giây cuối (2:55 với game 3 phút)
     const fmt = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const show = v => ['lobby', 'race', 'end'].forEach(x => $('#' + x).classList.toggle('on', x === v));
     const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
@@ -1179,7 +1179,7 @@
 
     const socket = io();
     const ROAD_TOP = 230, LANE_H = 54, runners = new Map(), chips = new Map(), pondDucks = new Map();
-    let gameMs = 240000, stage = -1, freeLanes = [...Array(10).keys()];
+    let gameMs = 180000, stage = -1, freeLanes = [...Array(10).keys()];
     // Marathon: điểm = quãng đường (1 câu đúng ~150 điểm ~ 120px). Camera đi theo vịt dẫn đầu:
     // khi vịt dẫn đầu vượt quá 55% khung, nền + vạch làn cuộn lùi thay vì vịt chạy tiếp ra mép phải.
     const SCENE_W = 1528, START_X = 84, PX_PER_PT = 0.8, LEAD_X = SCENE_W * 0.55, MIN_X = 64, BEHIND_X = 10, LEAD_MIN_X = 300; // BEHIND_X: chỗ ghim tên vịt đã ra khỏi màn; LEAD_MIN_X: vịt dẫn đầu không bao giờ lùi quá vị trí này
@@ -1348,6 +1348,7 @@
         if (i < R.rank && R.rank !== 99) { R.root.classList.add('up'); setTimeout(() => R.root.classList.remove('up'), 900); }
         R.rank = i;
         R.root.classList.toggle('first', i === 0);
+        R.root.classList.toggle('shield-on', p.shield);
         R.rk.textContent = i + 1;
         if (p.score > R.score) flash(R, 'run boost', 900);
         else if (p.score < R.score) flash(R, 'hit', 900);

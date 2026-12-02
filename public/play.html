@@ -108,6 +108,25 @@ input:focus { border-color: var(--duck-d); background: #fff; }
 .toast1.show { animation: toast1 2.2s ease-out; }
 .toast1 .ic { color: #f0a500; font-size: 30px; }
 @keyframes toast1 { 0% { opacity: 0; scale: .7; } 12% { opacity: 1; scale: 1.05; } 22% { scale: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+#boardBtn { display: none; }
+.hud .me.shield-on { border-color: #8fd3ff; box-shadow: 0 0 0 2px #8fd3ff, 0 0 16px rgba(90, 180, 255, .85); }
+/* laptop: thông báo phủ lên ô bảng xếp hạng (cột 2, hàng 3 của lưới) */
+@media (min-width: 900px) { #game.on { position: relative; } #feed, .toast1 { grid-column: 2; grid-row: 3; } }
+/* điện thoại: bảng xếp hạng ẩn, bấm cúp để mở dạng lớp phủ; thông báo hiện thẳng trên màn hình */
+@media (max-width: 899px) {
+  #boardBtn { display: grid; }
+  #boardBtn[aria-expanded="true"] { background: #fff6cf; box-shadow: 0 0 0 3px var(--duck-d); }
+  #game .board { display: none; position: fixed; z-index: 8; top: 84px; left: 12px; right: 12px; height: min(430px, 62dvh); margin: 0; box-shadow: 0 14px 40px rgba(26, 30, 64, .35); }
+  #game.board-open .board { display: flex; }
+  #feed { position: fixed; z-index: 9; top: 84px; }
+  .toast1 { position: fixed; z-index: 9; inset: 32% 16px auto; height: 120px; border-radius: 24px; box-shadow: 0 10px 30px rgba(196, 127, 0, .35); }
+}
+@media (max-width: 420px) {
+  .hud { gap: 6px; }
+  .hud .me { width: 46px; height: 46px; }
+  .hud .pill { font-size: 17px; padding: 6px 2px; }
+  .hud .sound-btn { width: 40px; height: 40px; font-size: 20px; }
+}
 @media (prefers-reduced-motion: reduce) { .brow { transition: none; } .brow.first::before, .brow .fx { animation: none; } }
 
 /* --- rương kho báu --- */
@@ -190,7 +209,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
 </section>
 
 <section id="game" class="view">
-  <div class="hud"><div class="me mine"></div><div class="pill"><svg class="ic gold"><use href="icons.svg#i-star"/></svg> <span id="score">0</span></div><div class="pill"><svg class="ic"><use href="icons.svg#i-flag-checkered"/></svg> <span id="rank">-</span></div><div class="pill"><svg class="ic blue"><use href="icons.svg#i-timer"/></svg> <span id="time">4:00</span></div><button class="sound-btn" id="snd"></button></div>
+  <div class="hud"><div class="me mine"></div><div class="pill"><svg class="ic gold"><use href="icons.svg#i-star"/></svg> <span id="score">0</span></div><div class="pill"><svg class="ic"><use href="icons.svg#i-flag-checkered"/></svg> <span id="rank">-</span></div><div class="pill"><svg class="ic blue"><use href="icons.svg#i-timer"/></svg> <span id="time">3:00</span></div><button class="sound-btn" id="boardBtn" aria-label="Xem bảng xếp hạng" aria-expanded="false"><svg class="ic gold"><use href="icons.svg#i-trophy"/></svg></button><button class="sound-btn" id="snd"></button></div>
   <div class="bar"><div id="bar"></div></div>
   <div class="card qcard">
     <div id="qtext"></div>
@@ -201,9 +220,9 @@ input:focus { border-color: var(--duck-d); background: #fff; }
   <div class="board" aria-label="Bảng xếp hạng">
     <div class="bhead"><svg class="ic gold"><use href="icons.svg#i-trophy"/></svg> Bảng xếp hạng</div>
     <div id="rows"></div>
-    <div id="feed"></div>
-    <div class="toast1" aria-live="polite"><span><svg class="ic"><use href="icons.svg#i-crown"/></svg> Bạn lên Top 1!</span></div>
   </div>
+  <div id="feed"></div>
+  <div class="toast1" aria-live="polite"><span><svg class="ic"><use href="icons.svg#i-crown"/></svg> Bạn lên Top 1!</span></div>
 </section>
 
 <section id="end" class="view card center">
@@ -233,7 +252,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
 <script src="sound.js"></script>
 <script>
 const $ = s => document.querySelector(s);
-const GAME_MS = 240000;
+const GAME_MS = 180000;
 const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry' };
 const show = v => ['join', 'wait', 'game', 'end'].forEach(x => $('#' + x).classList.toggle('on', x === v));
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -354,26 +373,28 @@ function countdown(n, text, onEnd) {
   chestIv = setInterval(() => { if (--n > 0) $('#chestHint').textContent = text(n); else { clearInterval(chestIv); onEnd(); } }, 1000);
 }
 function closeChest() { clearInterval(chestIv); clearTimeout(chestT); $('#chest').classList.remove('on'); }
-function showReveal(kind, text) {
+function showReveal(kind, text, title = ITEM[kind], bad = kind === 'lose') {
   $('.chests').hidden = true; $('.swaplist').hidden = true;
-  $('#chestHint').textContent = kind === 'lose' ? 'Ôi không!' : 'Bạn nhận được';
+  $('#chestHint').textContent = bad ? 'Ôi không!' : 'Bạn nhận được';
   const r = $('.reveal');
   r.querySelector('img').src = `assets/items/${kind}.webp`;
-  r.querySelector('b').textContent = ITEM[kind];
+  r.querySelector('b').textContent = title;
   r.querySelector('span').textContent = text;
-  r.classList.toggle('bad', kind === 'lose');
+  r.classList.toggle('bad', bad);
   r.classList.remove('on'); void r.offsetWidth; r.classList.add('on');
 }
 // kết quả cuối: hiện món + câu chữ, rồi đóng trước khi câu kế tiếp hiện
 function finishItem(res, item, wait) {
-  const kind = res.event.kind === 'blocked' ? item : res.event.kind;
+  const e = res.event, blocked = e.kind === 'blocked';
+  const text = blocked ? `${e.victim} đang có Khiên bảo vệ nên bạn không ${item === 'swap' ? 'đổi' : 'lấy'} được điểm!` : e.text;
   $('#score').textContent = res.score;
-  $('#evt').textContent = res.event.text;
+  $('#evt').textContent = text;
   present(res.next);
   chestT = setTimeout(() => {
-    showReveal(kind, res.event.text);
+    if (blocked) showReveal('shield', text, 'Bị Khiên chặn!', true);
+    else showReveal(e.kind, text);
     Sound.sfx(res.event.kind);
-    chestT = setTimeout(closeChest, 1150);
+    chestT = setTimeout(closeChest, blocked ? 2200 : 1150); // bị chặn: để lâu hơn cho kịp đọc lý do
   }, wait);
 }
 function pickChest(i) {
@@ -402,7 +423,7 @@ function openSwapPick(list) {
   const box = $('.swaplist');
   box.classList.remove('busy');
   box.replaceChildren(...list.map(p => {
-    const b = el('button', 'srow' + (p.shield ? ' shielded' : ''));
+    const b = el('button', 'srow' + (p.shield ? ' shielded shield-on' : ''));
     b.setAttribute('aria-label', `Đổi điểm với ${p.name}, hạng ${p.rank}, ${p.score} điểm${p.shield ? ', đang có Khiên' : ''}`);
     b.append(el('span', 'rk', p.rank), duckEl(p.skin), el('span', 'nm', p.name));
     if (p.shield) { const sh = el('img', 'sh'); sh.src = 'assets/items/shield.webp'; sh.alt = ''; b.append(sh); }
@@ -412,7 +433,8 @@ function openSwapPick(list) {
   }));
   box.hidden = false;
   box.scrollTop = box.scrollHeight; // người ngay trên mình nằm cuối danh sách
-  countdown(10, n => `Chạm vào 1 người để đổi điểm · tự chọn sau ${n}s`, () => pickSwap(list[list.length - 1].name, box.lastChild));
+  const warn = list.some(p => p.shield) ? ' · người có Khiên sẽ chặn bạn' : '';
+  countdown(10, n => `Chạm vào 1 người để đổi điểm${warn} · tự chọn sau ${n}s`, () => pickSwap(list[list.length - 1].name, box.lastChild));
 }
 function pickSwap(name, btn) {
   const box = $('.swaplist');
@@ -444,16 +466,21 @@ socket.on('me', m => {
   $('#score').textContent = m.score;
   $('#rank').textContent = `${m.rank}/${m.total}`;
   endAt = performance.now() + m.left;
+  $('.hud .me').classList.toggle('shield-on', !!m.shield);
   if (m.top && st) renderBoard(m);
 });
 
-// --- bảng xếp hạng: top 4, hoặc top 3 + mình nếu mình ngoài top. Mỗi hàng giữ nguyên node, đổi hạng thì trượt bằng transform ---
-const rowEls = new Map(), WIDE = matchMedia('(min-width: 900px)'); // laptop: bảng xếp hạng bên phải, 8 hàng
+// --- bảng xếp hạng: top 8, hoặc top 7 + mình nếu mình ngoài top. Mỗi hàng giữ nguyên node, đổi hạng thì trượt bằng transform ---
+const rowEls = new Map();
+// điện thoại: nút cúp mở/đóng bảng xếp hạng (chạm vào bảng cũng đóng)
+function toggleBoard(open) { $('#game').classList.toggle('board-open', open); $('#boardBtn').setAttribute('aria-expanded', open); }
+$('#boardBtn').onclick = () => toggleBoard(!$('#game').classList.contains('board-open'));
+$('#game .board').onclick = () => toggleBoard(false);
 let leader = null;
 function clearBoard() { $('#rows').replaceChildren(); rowEls.clear(); leader = null; }
 function renderBoard(m) {
-  const n = WIDE.matches ? 8 : 4, items = m.top.slice(0, n).map((p, i) => ({ ...p, rank: i + 1 }));
-  if (!items.some(p => p.name === st.name)) items.splice(n - 1, 9, { name: st.name, skin: st.skin, score: m.score, rank: m.rank });
+  const n = 8, items = m.top.slice(0, n).map((p, i) => ({ ...p, rank: i + 1 }));
+  if (!items.some(p => p.name === st.name)) items.splice(n - 1, 9, { name: st.name, skin: st.skin, score: m.score, rank: m.rank, shield: m.shield });
   $('#rows').style.setProperty('--n', n);
   const seen = new Set();
   items.forEach((p, i) => {
@@ -473,6 +500,7 @@ function renderBoard(m) {
     R.sc.textContent = p.score;
     R.root.classList.toggle('first', p.rank === 1);
     R.root.classList.toggle('me', p.name === st.name);
+    R.root.classList.toggle('shield-on', !!p.shield);
   });
   for (const [name, R] of rowEls) if (!seen.has(name)) { R.root.remove(); rowEls.delete(name); }
   const lead = items[0];
