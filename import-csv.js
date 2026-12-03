@@ -24,7 +24,7 @@ if (cell || row.length) { row.push(cell); rows.push(row); }
 const out = rows.slice(1).filter(r => r[2]?.trim()).map((r, i) => {
   const answer = 'ABCD'.indexOf((r[7] || '').trim().toUpperCase());
   if (answer < 0) throw new Error(`Dòng ${i + 2}: đáp án đúng "${r[7]}" không hợp lệ`);
-  return { q: r[2].trim(), options: r.slice(3, 7).map(s => s.trim()), answer, explain: (r[8] || '').trim(), cite: (r[12] || '').trim() };
+  return { q: r[2].trim(), options: r.slice(3, 7).map(s => s.trim()), answer, explain: (r[8] || '').trim(), cite: 'Giáo trình tư tưởng Hồ Chí Minh (2019), ' + (r[12] || '').trim() };
 });
 fs.writeFileSync(path.join(__dirname, 'questions.json'), JSON.stringify(out, null, 2) + '\n');
 console.log(`Đã nhập ${out.length} câu`);
