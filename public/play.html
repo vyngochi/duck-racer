@@ -59,8 +59,16 @@ input:focus { border-color: var(--duck-d); background: #fff; }
 .mystats span, .podrow .m { display: inline-flex; align-items: center; gap: 4px; }
 #opts .opt.bad { opacity: .4; }
 #gain { display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 34px var(--display); min-height: 54px; margin-top: 8px; color: var(--mint-d); }
-#gain.miss { color: #e0476b; font-size: 22px; }
+#gain.miss { color: #e0476b; font-size: 18px; min-height: 36px; margin-top: 4px; }
 #gain .streak { font-size: 20px; color: #ff7a1c; }
+#why { margin-top: 8px; background: #fff4f4; border-left: 5px solid #e0476b; border-radius: 14px; padding: 10px 14px; font-size: 15px; line-height: 1.45; text-align: left; }
+#why:empty { display: none; }
+.cite { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-soft); font-style: italic; }
+.review { text-align: left; margin-top: 14px; }
+.review h3 { font: 800 20px var(--display); margin: 0 0 6px; text-align: center; }
+.review .rv { background: #f7fbff; border-radius: 16px; padding: 10px 14px; margin: 8px 0; font-size: 14px; line-height: 1.45; }
+.review .rv b { display: block; margin-bottom: 4px; }
+.review .rv .ans { color: var(--mint-d); font-weight: 700; }
 #evt { text-align: center; font-weight: 700; font-size: 14px; min-height: 22px; }
 #evt:not(:empty) { background: #fff6cf; border-radius: 999px; padding: 6px 14px; }
 #feed { position: absolute; z-index: 5; left: 8px; right: 8px; top: 6px; display: flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; padding: 6px 16px 6px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
@@ -215,6 +223,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
     <div id="qtext"></div>
     <div id="opts"></div>
     <div id="gain"></div>
+    <div id="why" aria-live="polite"></div>
     <div id="evt"></div>
   </div>
   <div class="board" aria-label="Bảng xếp hạng">
@@ -233,6 +242,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
   <div class="mystats" id="mystats"></div>
   <div id="top3"></div>
   <div id="awards"></div>
+  <div id="review" class="review"></div>
 </section>
 
 <div id="chest" role="dialog" aria-modal="true" aria-labelledby="chestTitle">
@@ -322,7 +332,7 @@ function present(q) {
 }
 function render(q) {
   const t = $('#qtext'); t.className = ''; t.textContent = q.text;
-  $('#gain').replaceChildren(); $('#gain').className = ''; $('#evt').textContent = '';
+  $('#gain').replaceChildren(); $('#gain').className = ''; $('#evt').textContent = ''; $('#why').replaceChildren();
   $('#opts').replaceChildren(...q.options.map((o, i) => {
     const b = el('button', 'opt'), badge = el('span', 'badge');
     badge.append(el('span', '', 'ABCD'[i])); b.append(badge, el('span', '', o));
@@ -342,9 +352,11 @@ function answer(i) {
     if (!res.ok) { btns[i].classList.add('bad'); Sound.sfx('wrong'); }
     else { runMine(); Sound.sfx(res.streak >= 3 ? 'streak' : 'correct'); }
     gain.className = res.ok ? '' : 'miss';
-    gain.replaceChildren(emote(res.ok ? 'happy' : 'dizzy'), el('span', '', res.ok ? `+${res.gained}` : 'Chưa đúng! Nghỉ 2 giây nhé'));
+    gain.replaceChildren(emote(res.ok ? 'happy' : 'dizzy'), el('span', '', res.ok ? `+${res.gained}` : 'Chưa đúng! Nghỉ 6 giây nhé'));
     if (res.streak >= 2) { const s = el('span', 'streak'); s.append(icon('fire', 'fire'), res.streak); gain.append(s); }
     popIn(gain);
+    if (res.explain) $('#why').replaceChildren(el('span', '', res.explain), el('span', 'cite', 'Nguồn: ' + res.cite));
+    if (res.explain) $('#why').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     $('#score').textContent = res.score;
     if (res.chest) setTimeout(openChest, 700);
     else present(res.next);
@@ -575,6 +587,13 @@ function showEnd(r) {
     row.append(m, duckEl(a.player.skin), el('span', '', `${a.title}: ${a.player.name}`), el('small', '', a.value));
     return row;
   }));
+  // xem lại các câu đã trả lời sai: đáp án đúng, giải thích, nguồn
+  const missed = r.me?.missed || [];
+  $('#review').replaceChildren(...(missed.length ? [el('h3', '', `Xem lại ${missed.length} câu sai`), ...missed.map(m => {
+    const d = el('div', 'rv');
+    d.append(el('b', '', m.q), el('div', 'ans', 'Đáp án: ' + m.right), el('div', '', m.explain), el('span', 'cite', 'Nguồn: ' + m.cite));
+    return d;
+  })] : []));
 }
 socket.on('end', showEnd);
 // host làm mới phòng: về màn vào phòng, giữ sẵn mã + tên để bấm vào lại

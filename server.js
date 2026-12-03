@@ -70,9 +70,14 @@ const feed = (room, f) => io.to("r" + room.code).emit("feed", f);
 
 function nextQ(p, delay) {
   if (!p.deck.length) p.deck = shuffle(QUESTIONS.map((_, i) => i));
-  const q = QUESTIONS[p.deck.pop()];
+  const qi = p.deck.pop(),
+    q = QUESTIONS[qi];
   const order = shuffle(q.options.map((_, i) => i)); // order[k] = chỉ số gốc của đáp án hiển thị ở vị trí k
-  p.cur = { correctPos: order.indexOf(q.answer), sentAt: Date.now() + delay };
+  p.cur = {
+    qi,
+    correctPos: order.indexOf(q.answer),
+    sentAt: Date.now() + delay,
+  };
   p.view = { text: q.q, options: order.map((i) => q.options[i]) };
   return { ...p.view, delay };
 }
@@ -236,6 +241,10 @@ const endPayload = (room, p) => ({
     correct: p.correct,
     wrong: p.wrong,
     best: p.best,
+    missed: [...p.missed].map((i) => {
+      const q = QUESTIONS[i];
+      return { q: q.q, right: q.options[q.answer], explain: q.explain, cite: q.cite };
+    }),
   },
 });
 
@@ -370,6 +379,7 @@ io.on("connection", (socket) => {
         fastest: Infinity,
         stolen: 0,
         sinceChest: 0,
+        missed: new Set(), // chỉ số câu đã trả lời sai, để xem lại ở màn kết thúc
       };
       room.players.set(token, p);
     } else if (room.state === "lobby" && skin) {
@@ -433,9 +443,14 @@ io.on("connection", (socket) => {
     } else {
       p.wrong++;
       p.streak = 0;
+      p.missed.add(p.cur.qi);
     }
+    const why = !ok && {
+      explain: QUESTIONS[p.cur.qi].explain,
+      cite: QUESTIONS[p.cur.qi].cite,
+    };
     const chest = !!p.chest,
-      next = chest ? null : nextQ(p, ok ? 800 : 2000);
+      next = chest ? null : nextQ(p, ok ? 800 : 6000); // sai: nghỉ 6 giây để đọc giải thích
     ack({
       ok,
       correctPos,
@@ -444,6 +459,7 @@ io.on("connection", (socket) => {
       score: p.score,
       streak: p.streak,
       next,
+      ...why,
     });
   });
 
