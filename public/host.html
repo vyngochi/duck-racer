@@ -865,6 +865,38 @@
       }
     }
 
+    /* bị Khiên chặn: cùng màn với hoán đổi, nhưng vịt tấn công lao vào Khiên rồi bật ngược về */
+    #swapfx .mid img { display: none; width: 84px; }
+    #swapfx.blocked .mid img { display: block; }
+    #swapfx.blocked .mid svg { display: none; }
+    #swapfx.blocked .rays { background: repeating-conic-gradient(rgba(120, 200, 255, .55) 0 9deg, transparent 9deg 22deg); }
+    #swapfx.blocked .title { text-shadow: 0 5px 0 #2f7fd0, 0 10px 20px rgba(0, 0, 0, .35); }
+    #swapfx.blocked .mid { background: radial-gradient(circle, #fff 0 45%, #a5d6ff 46% 100%); box-shadow: 0 0 50px rgba(120, 200, 255, 1); animation: shield-slam 1.4s .35s ease-out both; }
+    #swapfx.blocked .p.a { animation: block-a 1.4s .35s cubic-bezier(.5, 0, .3, 1) forwards; }
+    #swapfx.blocked .p.a .dk { filter: drop-shadow(0 0 16px rgba(255, 130, 130, .9)); }
+    #swapfx.blocked .p.b { animation: block-b 1.4s .35s ease-out forwards; }
+    #swapfx.blocked .p.b .dk { filter: drop-shadow(0 0 22px rgba(120, 200, 255, 1)); }
+
+    @keyframes block-a {
+      38% { transform: translate(170px, 0); }
+      48% { transform: translate(90px, -70px) rotate(-18deg); }
+      70%, 100% { transform: translate(0, 0) rotate(0); }
+    }
+
+    @keyframes block-b {
+      38% { transform: none; }
+      46% { transform: translateX(14px) scale(1.06); }
+      60%, 100% { transform: none; }
+    }
+
+    @keyframes shield-slam {
+      from { transform: scale(0); }
+      25% { transform: scale(1.25); }
+      35% { transform: scale(1); }
+      42% { transform: scale(1.3) rotate(-10deg); }
+      56%, to { transform: scale(1) rotate(0); }
+    }
+
     #cd {
       position: fixed;
       inset: 0;
@@ -1146,7 +1178,7 @@
       <div id="swapPair"></div>
       <div class="mid"><svg class="ic">
           <use href="icons.svg#i-arrows-left-right" />
-        </svg></div>
+        </svg><img src="assets/items/shield.webp" alt=""></div>
     </div>
   </div>
 
@@ -1210,7 +1242,9 @@
         return d;
       };
       $('#swapPair').replaceChildren(side(f.actor, 'a'), side(f.victim, 'b')); // node mới -> animation chạy lại từ đầu
-      const box = $('#swapfx'), mid = box.querySelector('.mid');
+      const box = $('#swapfx'), mid = box.querySelector('.mid'), blocked = f.kind === 'blocked';
+      box.classList.toggle('blocked', blocked);
+      box.querySelector('.title').textContent = blocked ? 'KHIÊN CHẶN!' : 'HOÁN ĐỔI!';
       mid.style.animation = 'none'; void mid.offsetWidth; mid.style.animation = '';
       box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
       clearTimeout(swapT); swapT = setTimeout(() => box.classList.remove('show'), 2800);
@@ -1387,7 +1421,7 @@
       item.append(img, el('span', '', f.text));
       feed.prepend(item);
       sfxEvent(f.kind);
-      if (f.kind === 'swap') swapFx(f);
+      if (f.kind === 'swap' || f.kind === 'blocked') swapFx(f);
       while (feed.children.length > 3) feed.lastChild.remove();
     });
 

@@ -118,6 +118,7 @@ function runEvent(room, p, kind, target) {
     v.shield = false;
     return {
       kind: "blocked",
+      item: kind, // món bị chặn: steal | swap
       actor: p.name,
       victim: v.name,
       text: `Khiên của ${v.name} đã chặn ${p.name}!`,
@@ -450,7 +451,7 @@ io.on("connection", (socket) => {
       cite: QUESTIONS[p.cur.qi].cite,
     };
     const chest = !!p.chest,
-      next = chest ? null : nextQ(p, ok ? 800 : 6000); // sai: nghỉ 6 giây để đọc giải thích
+      next = chest ? null : nextQ(p, ok ? 800 : 4000); // sai: nghỉ 4 giây để đọc giải thích
     ack({
       ok,
       correctPos,
