@@ -228,13 +228,13 @@
       background: #f59a48;
     }
 
-    /* nền 3056x955 lặp ngang liền mạch; JS dịch background-position-x theo camera */
+    /* nền 3056x955 lặp ngang liền mạch; JS dịch background-position-x mỗi khung hình (camera + trôi đều) */
     .scene .bg {
       position: absolute;
       inset: 0;
       background: 0 100% / 3056px 955px repeat-x;
       opacity: 0;
-      transition: opacity 1.4s ease, background-position .5s linear;
+      transition: opacity 1.4s ease;
     }
 
     .scene .bg.on {
@@ -250,7 +250,6 @@
       background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 3px), rgba(255, 255, 255, .7) calc(var(--lh) - 3px) var(--lh));
       -webkit-mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
       mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
-      transition: -webkit-mask-position .5s linear, mask-position .5s linear;
     }
 
     .edges {
@@ -271,7 +270,6 @@
       width: 7px;
       background: rgba(255, 255, 255, .9);
       border-radius: 4px;
-      transition: left .5s linear;
     }
 
     #finish {
@@ -329,7 +327,6 @@
       flex-direction: column;
       align-items: center;
       transform: translate(-50%, -100%);
-      transition: left .5s linear;
       pointer-events: none;
     }
 
@@ -401,7 +398,12 @@
 
     /* bị bỏ quá xa: vịt chạy ra khỏi màn hình, chỉ còn tên + mũi tên ghim ở mép trái */
     .runner .dk {
-      transition: opacity .4s, translate .4s;
+      transition: opacity .4s, translate .4s, rotate .25s;
+    }
+
+    /* vừa được cộng điểm: chúi người về trước trong lúc lướt lên */
+    .runner .dk.boost {
+      rotate: 7deg;
     }
 
     .runner.behind {
@@ -1320,21 +1322,50 @@
       const root = el('div', 'runner'), tag = el('div', 'tag');
       const rk = el('b', 'rk'), nm = el('span', 'nm', p.name), fire = el('span', 'fire'), sc = el('span', 'sc');
       tag.append(icon('arrow-left', 'back'), rk, icon('crown', 'gold crown'), nm, fire, sc);
-      const duck = duckEl(p.skin); // đứng yên cho tới khi được cộng điểm
+      const duck = duckEl(p.skin, 'run'); // cả đàn luôn chạy theo nền trôi
       root.append(tag, duck);
       root.style.top = (ROAD_TOP + (lane + 1) * LANE_H - 6) + 'px';
       root.style.zIndex = 10 + lane; // làn dưới che làn trên
       root.style.setProperty('--s', (1.26 + lane * 0.017).toFixed(3)); // làn gần to hơn một chút
-      return { root, rk, sc, fire, duck, lane, rank: 99, score: p.score };
+      const pos = START_X + p.score * PX_PER_PT;
+      return { root, rk, sc, fire, duck, lane, rank: 99, score: p.score, target: pos, shown: pos };
     }
-    // được cộng điểm -> chạy + tung bụi trong lúc tiến lên; bị trừ điểm -> lảo đảo; còn lại đứng yên
+    // được cộng điểm -> tăng tốc + tung bụi trong lúc lướt lên; bị trừ điểm -> lảo đảo; xong thì về chạy đều
     function flash(R, cls, ms) {
       const all = ['run', 'boost', 'hit'];
       R.duck.classList.remove(...all);
       R.duck.classList.add(...cls.split(' '));
       clearTimeout(R.flashT);
-      R.flashT = setTimeout(() => R.duck.classList.remove(...all), ms);
+      R.flashT = setTimeout(() => { R.duck.classList.remove(...all); R.duck.classList.add('run'); }, ms);
     }
+
+    // Mỗi khung hình: nền + vạch làn trôi đều DRIFT px/giây để cả đàn trông như luôn chạy;
+    // camera và vịt lướt dần (chậm dần đều) tới vị trí theo điểm -> ai vừa ghi điểm thì như tăng tốc vượt lên.
+    const DRIFT = 45, EASE = 3.5; // EASE 3.5/giây: ~0.9 giây là tới gần hết quãng
+    let racing = false, frozen = false, drift = 0, camShown = 0, lastT = 0;
+    function frame(t) {
+      const dt = Math.min(0.1, (t - lastT) / 1000 || 0); lastT = t;
+      if (!frozen && $('#race').classList.contains('on')) {
+        const k = 1 - Math.exp(-EASE * dt);
+        if (racing) drift += DRIFT * dt;
+        camShown += (camera - camShown) * k;
+        const off = camShown + drift;
+        document.querySelectorAll('.scene .bg').forEach(bg => { bg.style.backgroundPositionX = -off + 'px'; });
+        const lanes = $('.lanes');
+        lanes.style.setProperty('-webkit-mask-position', `${-off}px 0`);
+        lanes.style.setProperty('mask-position', `${-off}px 0`);
+        $('.startline').style.left = (134 - off) + 'px';
+        for (const R of runners.values()) {
+          R.shown += (R.target - R.shown) * k;
+          // vị trí trên màn = quãng đường - camera; vịt bị bỏ xa thì dừng ở mép trái
+          const x = R.shown - camShown, behind = x < MIN_X;
+          R.root.style.left = (behind ? BEHIND_X : x) + 'px';
+          R.root.classList.toggle('behind', behind);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
 
     socket.on('board', b => {
       $('#left').textContent = fmt(b.left);
@@ -1359,13 +1390,9 @@
         cheeredN = lead.n; lastCheer = now;
         cheerLeader(lead);
       }
+      racing = b.left > 0;
       const leadPos = START_X + (top[0]?.score || 0) * PX_PER_PT;
       camera = Math.max(0, Math.min(Math.max(camera, leadPos - LEAD_X), leadPos - LEAD_MIN_X));
-      document.querySelectorAll('.scene .bg').forEach(bg => { bg.style.backgroundPositionX = -camera + 'px'; });
-      const lanes = $('.lanes');
-      lanes.style.setProperty('-webkit-mask-position', `${-camera}px 0`);
-      lanes.style.setProperty('mask-position', `${-camera}px 0`);
-      $('.startline').style.left = (134 - camera) + 'px';
       for (const [n, R] of runners) if (!inTop.has(n)) { R.root.remove(); freeLanes.push(R.lane); runners.delete(n); }
       freeLanes.sort((a, z) => a - z);
       top.forEach((p, i) => {
@@ -1376,7 +1403,7 @@
         R.root.classList.toggle('first', i === 0);
         R.root.classList.toggle('shield-on', p.shield);
         R.rk.textContent = i + 1;
-        if (p.score > R.score) flash(R, 'run boost', 900);
+        if (p.score > R.score) flash(R, 'run boost', 1100);
         else if (p.score < R.score) flash(R, 'hit', 900);
         R.score = p.score;
         R.sc.textContent = p.score;
@@ -1384,11 +1411,7 @@
           R.streak = p.streak;
           R.fire.replaceChildren(...(p.streak >= 3 ? [icon('fire', 'fire'), p.streak] : []));
         }
-        // vị trí trên màn = quãng đường - camera; vịt bị bỏ xa thì dừng ở mép trái
-        const x = START_X + p.score * PX_PER_PT - camera;
-        const behind = x < MIN_X;
-        R.root.style.left = (behind ? BEHIND_X : x) + 'px';
-        R.root.classList.toggle('behind', behind);
+        R.target = START_X + p.score * PX_PER_PT; // frame() lướt tới đây
       });
 
       // hạng 11 trở xuống: chip nhỏ trên hàng rào, giữ node theo người chơi
@@ -1462,6 +1485,7 @@
       $('#leader').classList.remove('show');
       $('#swapfx').classList.remove('show');
       $('#finish').classList.add('show');
+      frozen = true; // frame() thôi điều khiển vị trí, nhường cho cảnh băng qua vạch đích
       Sound.music(null);
       for (const R of runners.values()) { clearTimeout(R.flashT); R.duck.classList.remove('run', 'boost', 'hit'); }
       const racers = r.top3.map(p => runners.get(p.n)).filter(Boolean);

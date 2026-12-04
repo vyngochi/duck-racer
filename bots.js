@@ -1,11 +1,12 @@
-// Smoke test: chạy server trước (GAME_MS=15000 node server.js), rồi `node bots.js [số bot]`.
+// Smoke test: chạy server trước (GAME_MS=60000 node server.js), rồi `GAME_MS=60000 node bots.js [số bot]`.
+// Phòng tối đa 7 nhóm nên ván phải dài ~1 phút mới đủ rương cho hoán đổi + khiên chặn.
 const assert = require('assert');
 const { io } = require('socket.io-client');
 const QUESTIONS = require('./questions.json');
 const URL = 'http://localhost:' + (process.env.PORT || 3000), N = +process.argv[2] || 7;
 
 const leaks = [], leak = why => leaks.push(why);
-let chests = 0, swapPicks = 0, swapHits = 0, feeds = 0, ends = 0, hostEnd, lateErr, earlyAcks = 0, wrongMapping = 0, answers = 0;
+let chests = 0, swapPicks = 0, swapHits = 0, swapBlocked = 0, feeds = 0, ends = 0, hostEnd, lateErr, earlyAcks = 0, wrongMapping = 0, answers = 0;
 const host = io(URL);
 
 host.on('feed', () => feeds++);
@@ -26,7 +27,7 @@ function spawn(code, name) {
     const play = q => setTimeout(() => {
       // đáp án hiển thị đã bị xáo: tìm vị trí đúng bằng nội dung chữ
       const src = QUESTIONS.find(x => x.q === q.text), right = q.options.indexOf(src.options[src.answer]);
-      const wantCorrect = Math.random() < 0.7, pick = wantCorrect ? right : (right + 1) % q.options.length;
+      const wantCorrect = Math.random() < 0.85, pick = wantCorrect ? right : (right + 1) % q.options.length;
       s.emit('answer', pick, res => {
         if (res.err) { earlyAcks++; return; }
         answers++;
@@ -43,10 +44,13 @@ function spawn(code, name) {
           swapPicks++;
           if (!r.pick.length || r.pick.some((p, i) => p.rank !== i + 1)) leak('danh sách hoán đổi sai thứ hạng');
           s.emit('answer', 0, a => { if (!['early', 'closed'].includes(a.err)) leak('trả lời được khi đang chọn người'); }); // đang chọn người thì chưa được trả lời
-          const target = r.pick[Math.floor(Math.random() * r.pick.length)];
+          // chưa test được khiên chặn thì cố tình nhắm người có Khiên; test được rồi thì tránh họ để hoán đổi thành công
+          const want = r.pick.filter(p => !!p.shield === !swapBlocked), from = want.length ? want : r.pick;
+          const target = from[Math.floor(Math.random() * from.length)];
           s.emit('swap', target.name, w => {
             if (w.err) return;
             if (!w.event || !['swap', 'blocked', 'shield'].includes(w.event.kind)) leak('hoán đổi không ra sự kiện hợp lệ');
+            else if (w.event.kind === 'blocked') { if (w.event.item !== 'swap') leak('khiên chặn sai món'); swapBlocked++; }
             else if (w.event.victim === target.name) swapHits++;
             play(w.next);
           });
@@ -70,10 +74,11 @@ function finish() {
     assert.deepStrictEqual(leaks, [], 'rương xử lý sai');
     assert.ok(swapHits > 0, 'hoán đổi phải trúng đúng người được chọn');
     assert.ok(swapPicks > 0, 'phải có ít nhất một lần chọn người hoán đổi');
+    assert.ok(swapBlocked > 0, 'phải có ít nhất một lần hoán đổi trúng Khiên');
     assert.ok(hostEnd.awards.length >= 2 && hostEnd.awards.every(a => a.player && a.value), 'phải có giải thưởng');
     assert.ok(hostEnd.top3.every(p => p.skin >= 1 && p.skin <= 40), 'top3 phải kèm nhân vật');
-    console.log(`OK: ${answers} câu trả lời, ${chests} rương, ${swapPicks} lần chọn người hoán đổi (${swapHits} trúng người chọn), ${feeds} sự kiện, top3 =`, hostEnd.top3.map(p => `${p.name}:${p.score}`).join(', '));
+    console.log(`OK: ${answers} câu trả lời, ${chests} rương, ${swapPicks} lần chọn người hoán đổi (${swapHits} trúng người chọn, ${swapBlocked} trúng Khiên), ${feeds} sự kiện, top3 =`, hostEnd.top3.map(p => `${p.name}:${p.score}`).join(', '));
     process.exit(0);
   }, 300);
 }
-setTimeout(() => { console.error('TIMEOUT'); process.exit(1); }, 40000);
+setTimeout(() => { console.error('TIMEOUT'); process.exit(1); }, (+process.env.GAME_MS || 60000) + 25000);
