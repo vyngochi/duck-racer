@@ -141,15 +141,9 @@
     #pond .empty .dk { width: 150px; }
     #pond .empty .arrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .9); color: var(--ink); border-radius: 999px; padding: 6px 18px; font-size: 16px; animation: nudge 1.2s ease-in-out infinite; }
     @keyframes nudge { 50% { transform: translateX(-10px); } }
-    .pduck { width: 112px; text-align: center; animation: pop .35s ease-out; }
-    .pduck .dk { width: 96px; margin: 0 auto -2px; }
-    /* sân đông thì thu nhỏ vịt để không bị hàng rào che (8 / 10 / 12 vịt mỗi hàng; đã thử với 30, 35, 60 người) */
-    #pond.many .pduck { width: 92px; }
-    #pond.many .pduck .dk { width: 78px; }
-    #pond.crowd .pduck { width: 74px; }
-    #pond.crowd .pduck .dk { width: 54px; }
-    #pond.many .pduck span, #pond.crowd .pduck span { font-size: 12px; padding: 1px 7px; }
-    .pduck span { display: inline-block; max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #fff; border-radius: 999px; padding: 1px 10px; font-weight: 800; font-size: 13px; box-shadow: 0 3px 0 rgba(52, 64, 107, .12); }
+    .pduck { width: 170px; text-align: center; animation: pop .35s ease-out; }
+    .pduck .dk { width: 150px; margin: 0 auto -2px; }
+    .pduck span { display: inline-block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 17px; box-shadow: 0 3px 0 rgba(52, 64, 107, .12); }
 
     .powers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .power { display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, .95); border-radius: 20px; padding: 12px 14px; box-shadow: 0 5px 0 rgba(52, 64, 107, .10); }
@@ -224,7 +218,7 @@
     /* khung đua: nền 1528x955 canh đáy; đường đất bắt đầu ở y=230, 10 làn x 54px, hàng rào 86px */
     .scene {
       --rt: 230px;
-      --lh: 54px;
+      --lh: 77px; /* 7 làn (tối đa 7 nhóm) chia đều mặt đường cũ 10 x 54px */
       position: relative;
       height: 856px;
       border-radius: 26px;
@@ -252,7 +246,7 @@
       left: 0;
       right: 0;
       top: var(--rt);
-      height: calc(var(--lh) * 10);
+      height: calc(var(--lh) * 7);
       background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 3px), rgba(255, 255, 255, .7) calc(var(--lh) - 3px) var(--lh));
       -webkit-mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
       mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
@@ -264,7 +258,7 @@
       left: 0;
       right: 0;
       top: calc(var(--rt) - 3px);
-      height: calc(var(--lh) * 10 + 6px);
+      height: calc(var(--lh) * 7 + 6px);
       border-top: 5px solid rgba(255, 255, 255, .9);
       border-bottom: 5px solid rgba(255, 255, 255, .9);
     }
@@ -272,7 +266,7 @@
     .startline {
       position: absolute;
       top: var(--rt);
-      height: calc(var(--lh) * 10);
+      height: calc(var(--lh) * 7);
       left: 134px;
       width: 7px;
       background: rgba(255, 255, 255, .9);
@@ -285,7 +279,7 @@
       top: calc(var(--rt) - 64px);
       left: 90.5%;
       width: 34px;
-      height: calc(var(--lh) * 10 + 64px);
+      height: calc(var(--lh) * 7 + 64px);
       z-index: 5;
       opacity: 0;
       transform: translateX(300px);
@@ -1063,7 +1057,7 @@
         </div>
         <ol class="steps">
           <li><b>1</b>Quét QR hoặc nhập mã phòng</li>
-          <li><b>2</b>Đặt tên và chọn nhân vật vịt</li>
+          <li><b>2</b>Đặt tên nhóm và chọn nhân vật vịt</li>
           <li><b>3</b>Trả lời đúng và nhanh để chạy lên!</li>
         </ol>
       </div>
@@ -1210,8 +1204,8 @@
     const sfxEvent = kind => { if (Date.now() - lastSfx > 350) { lastSfx = Date.now(); Sound.sfx(kind); } }; // nhiều sự kiện dồn dập thì chỉ kêu 1 lần
 
     const socket = io();
-    const ROAD_TOP = 230, LANE_H = 54, runners = new Map(), chips = new Map(), pondDucks = new Map();
-    let gameMs = 180000, stage = -1, freeLanes = [...Array(10).keys()];
+    const ROAD_TOP = 230, LANE_H = 77, runners = new Map(), chips = new Map(), pondDucks = new Map();
+    let gameMs = 180000, stage = -1, freeLanes = [...Array(7).keys()];
     // Marathon: điểm = quãng đường (1 câu đúng ~150 điểm ~ 120px). Camera đi theo vịt dẫn đầu:
     // khi vịt dẫn đầu vượt quá 55% khung, nền + vạch làn cuộn lùi thay vì vịt chạy tiếp ra mép phải.
     const SCENE_W = 1528, START_X = 84, PX_PER_PT = 0.8, LEAD_X = SCENE_W * 0.55, MIN_X = 64, BEHIND_X = 10, LEAD_MIN_X = 300; // BEHIND_X: chỗ ghim tên vịt đã ra khỏi màn; LEAD_MIN_X: vịt dẫn đầu không bao giờ lùi quá vị trí này
@@ -1270,8 +1264,6 @@
       $('#start').disabled = !list.length;
       $('#startLabel').textContent = list.length ? 'Bắt đầu đua!' : 'Chờ người chơi…';
       const pond = $('#pond'), seen = new Set();
-      pond.classList.toggle('many', list.length > 32 && list.length <= 40);
-      pond.classList.toggle('crowd', list.length > 40);
       pond.querySelector('.empty')?.remove();
       for (const p of list) {
         seen.add(p.n);
@@ -1332,7 +1324,7 @@
       root.append(tag, duck);
       root.style.top = (ROAD_TOP + (lane + 1) * LANE_H - 6) + 'px';
       root.style.zIndex = 10 + lane; // làn dưới che làn trên
-      root.style.setProperty('--s', (0.9 + lane * 0.012).toFixed(3)); // làn gần to hơn một chút
+      root.style.setProperty('--s', (1.26 + lane * 0.017).toFixed(3)); // làn gần to hơn một chút
       return { root, rk, sc, fire, duck, lane, rank: 99, score: p.score };
     }
     // được cộng điểm -> chạy + tung bụi trong lúc tiến lên; bị trừ điểm -> lảo đảo; còn lại đứng yên

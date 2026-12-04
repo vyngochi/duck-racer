@@ -2,7 +2,7 @@
 const assert = require('assert');
 const { io } = require('socket.io-client');
 const QUESTIONS = require('./questions.json');
-const URL = 'http://localhost:' + (process.env.PORT || 3000), N = +process.argv[2] || 35;
+const URL = 'http://localhost:' + (process.env.PORT || 3000), N = +process.argv[2] || 7;
 
 const leaks = [], leak = why => leaks.push(why);
 let chests = 0, swapPicks = 0, swapHits = 0, feeds = 0, ends = 0, hostEnd, lateErr, earlyAcks = 0, wrongMapping = 0, answers = 0;

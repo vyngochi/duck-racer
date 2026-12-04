@@ -11,7 +11,7 @@ const QUESTIONS = require("./questions.json");
 const PORT = +process.env.PORT || 3000;
 const GAME_MS = +process.env.GAME_MS || 180000;
 const COUNTDOWN_MS = 3000,
-  MAX_PLAYERS = 60;
+  MAX_PLAYERS = 7; // mỗi nhóm 1 người chơi, tối đa 7 nhóm
 // rương: sau mỗi rương phải đúng thêm CHEST_GAP câu mới có thể gặp lại, rồi mỗi câu đúng có CHEST_CHANCE khả năng (~2-3 rương / người / ván 3 phút)
 const CHEST_CHANCE = 0.25,
   CHEST_GAP = 3;
@@ -354,16 +354,16 @@ io.on("connection", (socket) => {
       name = String(name || "")
         .trim()
         .slice(0, 16);
-      if (!name) return ack({ err: "Hãy nhập tên" });
+      if (!name) return ack({ err: "Hãy nhập tên nhóm" });
       if (room.state !== "lobby")
         return ack({ err: "Game đã bắt đầu, không thể vào muộn" });
-      if (room.players.size >= MAX_PLAYERS) return ack({ err: "Phòng đã đầy" });
+      if (room.players.size >= MAX_PLAYERS) return ack({ err: "Phòng đã đủ 7 nhóm" });
       if (
         [...room.players.values()].some(
           (x) => x.name.toLowerCase() === name.toLowerCase(),
         )
       )
-        return ack({ err: "Tên đã có người dùng" });
+        return ack({ err: "Tên nhóm đã có người dùng" });
       token = crypto.randomUUID();
       p = {
         token,
