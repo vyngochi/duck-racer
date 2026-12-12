@@ -11,7 +11,7 @@ const QUESTIONS = require("./questions.json");
 const PORT = +process.env.PORT || 3000;
 const GAME_MS = +process.env.GAME_MS || 180000;
 const COUNTDOWN_MS = 3000,
-  MAX_PLAYERS = 7; // mỗi nhóm 1 người chơi, tối đa 7 nhóm
+  MAX_PLAYERS = 30; // mỗi nhóm 1 người chơi, tối đa 30 nhóm
 // rương: sau mỗi rương phải đúng thêm CHEST_GAP câu mới có thể gặp lại, rồi mỗi câu đúng có CHEST_CHANCE khả năng (~2-3 rương / người / ván 3 phút)
 const CHEST_CHANCE = 0.25,
   CHEST_GAP = 3;
@@ -56,8 +56,13 @@ const pub = (p) => ({
 const leftMs = (room) =>
   Math.max(0, Math.min(GAME_MS, room.endsAt - Date.now()));
 const lanIps = () =>
-  Object.values(os.networkInterfaces())
-    .flat()
+  Object.entries(os.networkInterfaces())
+    // Card mạng ảo có thể xuất hiện trước Wi-Fi; IP của nó không dùng được trên điện thoại.
+    .sort(([a], [b]) => {
+      const virtual = /vethernet|wsl|hyper-v|virtual|vmware|vbox|docker|vpn|tailscale|zerotier|wireguard|tun|tap/i;
+      return Number(virtual.test(a)) - Number(virtual.test(b));
+    })
+    .flatMap(([, addresses]) => addresses || [])
     .filter(
       (i) =>
         i.family === "IPv4" && !i.internal && !i.address.startsWith("169.254."),
@@ -305,7 +310,7 @@ io.on("connection", (socket) => {
       base,
       url,
       qr: await QR.toDataURL(url, { margin: 1, width: 360 }),
-      info: { questions: QUESTIONS.length, minutes: GAME_MS / 60000 },
+      info: { questions: QUESTIONS.length, minutes: GAME_MS / 60000, maxPlayers: MAX_PLAYERS },
       state: room.state,
       players: [...room.players.values()].map(pub),
       result: room.result,
@@ -357,7 +362,7 @@ io.on("connection", (socket) => {
       if (!name) return ack({ err: "Hãy nhập tên nhóm" });
       if (room.state !== "lobby")
         return ack({ err: "Game đã bắt đầu, không thể vào muộn" });
-      if (room.players.size >= MAX_PLAYERS) return ack({ err: "Phòng đã đủ 7 nhóm" });
+      if (room.players.size >= MAX_PLAYERS) return ack({ err: `Phòng đã đủ ${MAX_PLAYERS} nhóm` });
       if (
         [...room.players.values()].some(
           (x) => x.name.toLowerCase() === name.toLowerCase(),

@@ -129,7 +129,7 @@
     #start:disabled { opacity: 1; background: #e8edf5; border-bottom-color: #cfd8e6; color: var(--ink-soft); }
     /* sân cỏ, hàng rào tre lấy từ dải dưới cùng của ảnh nền đường đua */
     #pond {
-      position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 24px; border: 4px solid #fff;
+      position: relative; flex: 1; min-height: 0; overflow: auto; border-radius: 24px; border: 4px solid #fff;
       padding: 20px 20px 96px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 6px;
       background:
         radial-gradient(ellipse at 18% 28%, rgba(255, 255, 255, .45) 0 46px, transparent 48px),
@@ -144,6 +144,9 @@
     .pduck { width: 170px; text-align: center; animation: pop .35s ease-out; }
     .pduck .dk { width: 150px; margin: 0 auto -2px; }
     .pduck span { display: inline-block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 17px; box-shadow: 0 3px 0 rgba(52, 64, 107, .12); }
+    #pond.crowded .pduck { width: 120px; }
+    #pond.crowded .pduck .dk { width: 90px; }
+    #pond.crowded .pduck span { max-width: 120px; font-size: 14px; }
 
     .powers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .power { display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, .95); border-radius: 20px; padding: 12px 14px; box-shadow: 0 5px 0 rgba(52, 64, 107, .10); }
@@ -218,7 +221,8 @@
     /* khung đua: nền 1528x955 canh đáy; đường đất bắt đầu ở y=230, 10 làn x 54px, hàng rào 86px */
     .scene {
       --rt: 230px;
-      --lh: 77px; /* 7 làn (tối đa 7 nhóm) chia đều mặt đường cũ 10 x 54px */
+      --lh: 54px; /* 10 làn cho top 10; các hạng còn lại hiện bên dưới */
+      --lane-count: 10;
       position: relative;
       height: 856px;
       border-radius: 26px;
@@ -246,7 +250,7 @@
       left: 0;
       right: 0;
       top: var(--rt);
-      height: calc(var(--lh) * 7);
+      height: calc(var(--lh) * var(--lane-count));
       background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 3px), rgba(255, 255, 255, .7) calc(var(--lh) - 3px) var(--lh));
       -webkit-mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
       mask: repeating-linear-gradient(90deg, #000 0 44px, transparent 44px 76px);
@@ -257,7 +261,7 @@
       left: 0;
       right: 0;
       top: calc(var(--rt) - 3px);
-      height: calc(var(--lh) * 7 + 6px);
+      height: calc(var(--lh) * var(--lane-count) + 6px);
       border-top: 5px solid rgba(255, 255, 255, .9);
       border-bottom: 5px solid rgba(255, 255, 255, .9);
     }
@@ -265,7 +269,7 @@
     .startline {
       position: absolute;
       top: var(--rt);
-      height: calc(var(--lh) * 7);
+      height: calc(var(--lh) * var(--lane-count));
       left: 134px;
       width: 7px;
       background: rgba(255, 255, 255, .9);
@@ -277,7 +281,7 @@
       top: calc(var(--rt) - 64px);
       left: 90.5%;
       width: 34px;
-      height: calc(var(--lh) * 7 + 64px);
+      height: calc(var(--lh) * var(--lane-count) + 64px);
       z-index: 5;
       opacity: 0;
       transform: translateX(300px);
@@ -324,21 +328,22 @@
     .runner {
       position: absolute;
       display: flex;
-      flex-direction: column;
+      flex-direction: row-reverse;
       align-items: center;
-      transform: translate(-50%, -100%);
+      gap: 4px;
+      transform: translate(-28px, -100%);
       pointer-events: none;
     }
 
     .runner .dk {
-      width: calc(120px * var(--s, 1));
+      width: calc(54px * var(--s, 1));
     }
 
     .tag {
       display: flex;
       align-items: center;
       gap: 5px;
-      margin-bottom: -6px;
+      margin-bottom: 0;
       max-width: 230px;
       white-space: nowrap;
       background: rgba(255, 255, 255, .95);
@@ -550,7 +555,7 @@
       flex-wrap: wrap;
       align-content: flex-start;
       gap: 4px 6px;
-      overflow: hidden;
+      overflow: auto;
     }
 
     #chase:not(:has(.chip:not(.label))) {
@@ -1067,7 +1072,7 @@
         <div class="card pond-card">
           <div class="pond-head">
             <h3><svg class="ic mint"><use href="icons.svg#i-users-three" /></svg> Sân chờ <span class="num" id="count">0</span></h3>
-            <span class="sub">vịt đã vào sân</span>
+            <span class="sub">/ <span id="capacity">30</span> vịt đã vào sân</span>
             <span class="spacer"></span>
             <button id="start" class="btn" disabled><svg class="ic"><use href="icons.svg#i-flag-checkered" /></svg><span id="startLabel">Chờ người chơi…</span></button>
           </div>
@@ -1206,8 +1211,8 @@
     const sfxEvent = kind => { if (Date.now() - lastSfx > 350) { lastSfx = Date.now(); Sound.sfx(kind); } }; // nhiều sự kiện dồn dập thì chỉ kêu 1 lần
 
     const socket = io();
-    const ROAD_TOP = 230, LANE_H = 77, runners = new Map(), chips = new Map(), pondDucks = new Map();
-    let gameMs = 180000, stage = -1, freeLanes = [...Array(7).keys()];
+    const ROAD_TOP = 230, LANE_H = 54, RACE_LANES = 10, runners = new Map(), chips = new Map(), pondDucks = new Map();
+    let gameMs = 180000, stage = -1, freeLanes = [...Array(RACE_LANES).keys()];
     // Marathon: điểm = quãng đường (1 câu đúng ~150 điểm ~ 120px). Camera đi theo vịt dẫn đầu:
     // khi vịt dẫn đầu vượt quá 55% khung, nền + vạch làn cuộn lùi thay vì vịt chạy tiếp ra mép phải.
     const SCENE_W = 1528, START_X = 84, PX_PER_PT = 0.8, LEAD_X = SCENE_W * 0.55, MIN_X = 64, BEHIND_X = 10, LEAD_MIN_X = 300; // BEHIND_X: chỗ ghim tên vịt đã ra khỏi màn; LEAD_MIN_X: vịt dẫn đầu không bao giờ lùi quá vị trí này
@@ -1255,6 +1260,7 @@
       $('#url').replaceChildren(icon('link'), joinUrl.replace(/^https?:\/\//, '').replace('/play', '​/play'), el('span', 'copy', 'Copy'));
       $('#minutes').textContent = r.info.minutes;
       $('#qcount').textContent = r.info.questions;
+      $('#capacity').textContent = r.info.maxPlayers;
       renderLobby(r.players);
       if (r.state === 'playing') { show('race'); Sound.music('race'); }
       if (r.state === 'ended') showEnd(r.result);
@@ -1266,6 +1272,7 @@
       $('#start').disabled = !list.length;
       $('#startLabel').textContent = list.length ? 'Bắt đầu đua!' : 'Chờ người chơi…';
       const pond = $('#pond'), seen = new Set();
+      pond.classList.toggle('crowded', list.length > 10);
       pond.querySelector('.empty')?.remove();
       for (const p of list) {
         seen.add(p.n);
@@ -1326,7 +1333,7 @@
       root.append(tag, duck);
       root.style.top = (ROAD_TOP + (lane + 1) * LANE_H - 6) + 'px';
       root.style.zIndex = 10 + lane; // làn dưới che làn trên
-      root.style.setProperty('--s', (1.26 + lane * 0.017).toFixed(3)); // làn gần to hơn một chút
+      root.style.setProperty('--s', (0.85 + lane * 0.012).toFixed(3)); // 10 làn; làn gần to hơn một chút
       const pos = START_X + p.score * PX_PER_PT;
       return { root, rk, sc, fire, duck, lane, rank: 99, score: p.score, target: pos, shown: pos };
     }
@@ -1383,7 +1390,7 @@
 
       // top 10 trên đường đua: ai rời top trả làn trước, người mới lấy làn trống thấp nhất
       for (const p of b.list) skinOf.set(p.name, p.skin);
-      const top = b.list.slice(0, 10), inTop = new Set(top.map(p => p.n));
+      const top = b.list.slice(0, RACE_LANES), inTop = new Set(top.map(p => p.n));
       const lead = top[0], now = Date.now();
       // đang chiếu hoán đổi thì chờ nó xong (các lần cập nhật sau sẽ thử lại), không cắt ngang
       if (lead && lead.score > 0 && lead.n !== cheeredN && now - lastCheer > CHEER_GAP && b.left > 0 && !$('#swapfx').classList.contains('show')) {
@@ -1415,7 +1422,7 @@
       });
 
       // hạng 11 trở xuống: chip nhỏ trên hàng rào, giữ node theo người chơi
-      const rest = b.list.slice(10), chase = $('#chase'), keep = new Set();
+      const rest = b.list.slice(RACE_LANES), chase = $('#chase'), keep = new Set();
       rest.forEach((p, k) => {
         keep.add(p.n);
         let C = chips.get(p.n);
@@ -1424,7 +1431,7 @@
           root.append(r, duckEl(p.skin), el('span', '', p.name), s);
           C = { root, r, s }; chips.set(p.n, C);
         }
-        C.r.textContent = k + 11; C.s.textContent = p.score;
+        C.r.textContent = k + RACE_LANES + 1; C.s.textContent = p.score;
         chase.append(C.root); // append node có sẵn = di chuyển, không tạo lại
       });
       for (const [n, C] of chips) if (!keep.has(n)) { C.root.remove(); chips.delete(n); }

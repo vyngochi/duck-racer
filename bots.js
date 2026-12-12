@@ -1,9 +1,9 @@
 // Smoke test: chạy server trước (GAME_MS=60000 node server.js), rồi `GAME_MS=60000 node bots.js [số bot]`.
-// Phòng tối đa 7 nhóm nên ván phải dài ~1 phút mới đủ rương cho hoán đổi + khiên chặn.
+// Mặc định thử đủ 30 người; dùng ván ~1 phút để thử cả rương, hoán đổi và khiên chặn.
 const assert = require('assert');
 const { io } = require('socket.io-client');
 const QUESTIONS = require('./questions.json');
-const URL = 'http://localhost:' + (process.env.PORT || 3000), N = +process.argv[2] || 7;
+const URL = 'http://localhost:' + (process.env.PORT || 3000), N = +process.argv[2] || 30;
 
 const leaks = [], leak = why => leaks.push(why);
 let chests = 0, swapPicks = 0, swapHits = 0, swapBlocked = 0, feeds = 0, ends = 0, hostEnd, lateErr, earlyAcks = 0, wrongMapping = 0, answers = 0;
@@ -14,6 +14,12 @@ host.on('end', r => (hostEnd = r));
 host.emit('host:create', { origin: URL }, async ({ code }) => {
   const bots = [];
   for (let i = 0; i < N; i++) bots.push(await spawn(code, 'bot' + i));
+  if (N === 30) {
+    const extra = io(URL);
+    const result = await new Promise(resolve => extra.emit('join', { code, name: 'extra' }, resolve));
+    extra.close();
+    assert.strictEqual(result.err, 'Phòng đã đủ 30 nhóm', 'người thứ 31 phải bị từ chối');
+  }
   host.emit('host:start');
   await new Promise(r => setTimeout(r, 500));
   // vào muộn phải bị từ chối
@@ -59,13 +65,17 @@ function spawn(code, name) {
     }, q.delay + 50);
     s.on('start', ({ q }) => play(q));
     s.on('end', () => { if (++ends === N) finish(); });
-    s.emit('join', { code, name }, () => resolve(s)); // không gửi skin -> server chọn ngẫu nhiên
+    s.emit('join', { code, name }, res => {
+      assert.ifError(res.err); // không gửi skin -> server chọn ngẫu nhiên
+      resolve(s);
+    });
   });
 }
 
 function finish() {
   setTimeout(() => {
     assert.strictEqual(hostEnd.top3.length, 3, 'top3 phải có 3 người');
+    assert.strictEqual(hostEnd.total, N, 'kết quả phải đủ người chơi');
     assert.ok(hostEnd.top3[0].score >= hostEnd.top3[1].score && hostEnd.top3[1].score >= hostEnd.top3[2].score, 'top3 phải xếp giảm dần');
     assert.ok(lateErr, 'vào muộn phải bị từ chối');
     assert.strictEqual(wrongMapping, 0, 'ánh xạ đáp án xáo bị sai');
