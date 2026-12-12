@@ -2,6 +2,8 @@
 
 Tối đa **30 người chơi/nhóm mỗi phòng**, mỗi ván mặc định 3 phút. Host hiển thị top 10 trên 10 làn đua, hạng 11–30 ở bảng đuổi theo có thể cuộn; điện thoại hiển thị top 8 hoặc top 7 + chính mình.
 
+Kết thúc ván công bố **top 5 theo thứ tự hạng 5 → 4 → 3 → 2 → 1** trên host và điện thoại. Phòng ít hơn 5 người thì hiển thị đủ số người thực tế, từ hạng thấp nhất đến hạng 1.
+
 Rương có **8 loại kết quả**: cướp 10% điểm người ngay trên, hoán đổi với người xếp trên, Khiên, rương xui mất 10%, **rương xui mất 50% điểm hiện tại**, **nhân đôi điểm hiện tại**, **cộng 10% điểm hiện tại**, và **chọn bất kỳ đối thủ để họ mất 10% điểm** (không chuyển điểm cho người tấn công). Khiên chặn một lần cướp/hoán đổi/tấn công; không chặn rương xui và không cộng dồn. Điểm phần trăm bị cộng/trừ được làm tròn đến số nguyên (ví dụ 125 điểm gặp rương mất 50% sẽ bị trừ 63, còn 62 điểm). Mỗi lượt vẫn có 3 rương: 1 rương xui (ngẫu nhiên đều giữa mất 10% và mất 50%) + 2 loại tốt khác nhau được chọn từ 6 loại tốt. Khi cần chọn đối thủ, có 10 giây để chọn, hết giờ sẽ tự chọn; mất kết nối có thể vào lại để tiếp tục chọn. Không có đối thủ phù hợp thì nhận Khiên.
 
 ```powershell

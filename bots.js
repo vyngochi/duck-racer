@@ -76,9 +76,9 @@ function spawn(code, name) {
 
 function finish() {
   setTimeout(() => {
-    assert.strictEqual(hostEnd.top3.length, 3, 'top3 phải có 3 người');
+    assert.strictEqual(hostEnd.top5.length, Math.min(5, N), 'top5 phải có tối đa 5 người');
     assert.strictEqual(hostEnd.total, N, 'kết quả phải đủ người chơi');
-    assert.ok(hostEnd.top3[0].score >= hostEnd.top3[1].score && hostEnd.top3[1].score >= hostEnd.top3[2].score, 'top3 phải xếp giảm dần');
+    assert.ok(hostEnd.top5.every((p, i, list) => i === 0 || list[i - 1].score >= p.score), 'top5 phải xếp giảm dần');
     assert.ok(lateErr, 'vào muộn phải bị từ chối');
     assert.strictEqual(wrongMapping, 0, 'ánh xạ đáp án xáo bị sai');
     assert.ok(answers > N, 'bot phải trả lời được nhiều câu');
@@ -88,8 +88,8 @@ function finish() {
     assert.ok(swapPicks > 0, 'phải có ít nhất một lần chọn người hoán đổi');
     assert.ok(swapBlocked > 0, 'phải có ít nhất một lần hoán đổi trúng Khiên');
     assert.ok(hostEnd.awards.length >= 2 && hostEnd.awards.every(a => a.player && a.value), 'phải có giải thưởng');
-    assert.ok(hostEnd.top3.every(p => p.skin >= 1 && p.skin <= 40), 'top3 phải kèm nhân vật');
-    console.log(`OK: ${answers} câu trả lời, ${chests} rương, ${swapPicks} lần chọn người hoán đổi (${swapHits} trúng người chọn, ${swapBlocked} trúng Khiên), ${attackHits} tấn công, các loại rương: ${[...rewards].join(', ')}, ${feeds} sự kiện, top3 =`, hostEnd.top3.map(p => `${p.name}:${p.score}`).join(', '));
+    assert.ok(hostEnd.top5.every(p => p.skin >= 1 && p.skin <= 40), 'top5 phải kèm nhân vật');
+    console.log(`OK: ${answers} câu trả lời, ${chests} rương, ${swapPicks} lần chọn người hoán đổi (${swapHits} trúng người chọn, ${swapBlocked} trúng Khiên), ${attackHits} tấn công, các loại rương: ${[...rewards].join(', ')}, ${feeds} sự kiện, top5 =`, hostEnd.top5.map(p => `${p.name}:${p.score}`).join(', '));
     process.exit(0);
   }, 300);
 }

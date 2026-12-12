@@ -259,7 +259,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
   <div id="myrank"></div>
   <p id="myscore"></p>
   <div class="mystats" id="mystats"></div>
-  <div id="top3"></div>
+  <div id="top5"></div>
   <div id="awards"></div>
   <div id="review" class="review"></div>
 </section>
@@ -612,9 +612,10 @@ function showEnd(r) {
     const stat = (name, cls, text) => { const s = el('span'); s.append(icon(name, cls), text); return s; };
     $('#mystats').replaceChildren(stat('check-circle', 'mint', `${r.me.correct} đúng`), stat('x-circle', 'red', `${r.me.wrong} sai`), stat('fire', 'fire', `chuỗi ${r.me.best}`));
   }
-  $('#top3').replaceChildren(...r.top3.map((p, i) => {
+  $('#top5').replaceChildren(...r.top5.map((p, i) => ({ p, rank: i + 1 })).reverse().map(({ p, rank }) => {
     const row = el('div', 'podrow');
-    const m = el('span', 'm'); m.append(icon('medal', ['gold', 'silver', 'bronze'][i]));
+    const m = el('span', 'm', `#${rank}`);
+    if (rank <= 3) m.append(icon('medal', ['gold', 'silver', 'bronze'][rank - 1]));
     row.append(m, duckEl(p.skin), el('span', '', p.name), el('small', '', p.score));
     return row;
   }));

@@ -177,7 +177,7 @@ function endGame(room) {
   room.state = "ended";
   room.final = ranked(room);
   room.result = {
-    top3: room.final.slice(0, 3).map(pub),
+    top5: room.final.slice(0, 5).map(pub),
     total: room.final.length,
     awards: awards(room.final),
     answered: room.answered,
