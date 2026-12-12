@@ -1,422 +1,482 @@
 [
   {
-    "q": "Theo Hồ Chí Minh, đại đoàn kết toàn dân tộc có vị trí như thế nào trong sự nghiệp cách mạng?",
+    "q": "Cuối năm 1946, nhiều thư từ gửi Chính phủ Pháp không được hồi đáp, quân Pháp còn gửi tối hậu thư đòi ta giải giáp. Vì sao ta phát động kháng chiến toàn quốc vào lúc này?",
     "options": [
-      "Là sách lược tạm thời trong từng giai đoạn cách mạng.",
-      "Là vấn đề có ý nghĩa chiến lược, quyết định thành công của cách mạng.",
-      "Là phương pháp đấu tranh phụ trợ cho lực lượng vũ trang.",
-      "Là mục tiêu phụ trong quá trình xây dựng chủ nghĩa xã hội."
-    ],
-    "answer": 1,
-    "explain": "Đại đoàn kết toàn dân tộc không phải là sách lược hay thủ đoạn chính trị mà là chiến lược lâu dài, nhất quán của cách mạng Việt Nam. Đây là nhân tố quyết định sự thành bại của cách mạng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.1.a – Vai trò của đại đoàn kết toàn dân tộc; trang 94 (số trang in)."
-  },
-  {
-    "q": "Luận điểm nào sau đây thể hiện sự đúc kết của Hồ Chí Minh về sức mạnh của đại đoàn kết toàn dân tộc?",
-    "options": [
-      "Đoàn kết là sức mạnh, chiến thắng là mục tiêu.",
-      "Cách mạng là sự nghiệp của quần chúng nhân dân.",
-      "Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công.",
-      "Nước lấy dân làm gốc, gốc có vững cây mới bền."
+      "Các nước lớn đã cam kết viện trợ cho Việt Nam",
+      "Lực lượng ta lúc đó đã mạnh hơn hẳn quân Pháp",
+      "Khả năng giữ hòa bình bằng nhân nhượng đã hết",
+      "Quân Pháp đang rút dần khỏi các đô thị miền Bắc"
     ],
     "answer": 2,
-    "explain": "Hồ Chí Minh khái quát vai trò của đoàn kết đối với thắng lợi cách mạng bằng luận điểm: “Đoàn kết, đoàn kết, đại đoàn kết / Thành công, thành công, đại thành công”.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.1.a – Vai trò của đại đoàn kết toàn dân tộc; trang 95 (số trang in)."
+    "explain": "Ta đã nhân nhượng nhưng Pháp khước từ, nên chỉ còn cách cầm súng.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 78 (số trang của tệp PDF, không phải số trang in). Trích: “thiện chí hòa bình của Chính phủ và nhân dân Việt Nam đã bị thực dân Pháp thẳng thừng cự tuyệt” (GT, tr. PDF 78)"
   },
   {
-    "q": "Trong Lời kết thúc buổi ra mắt Đảng Lao động Việt Nam (3-3-1951), Hồ Chí Minh đã tuyên bố mục đích của Đảng gồm 8 chữ là gì?",
+    "q": "Một làng kháng chiến vừa lập đội du kích, vừa tăng gia sản xuất, mở lớp bình dân học vụ và vận động dân không nộp thuế cho địch. Việc làm này thể hiện rõ nhất nội dung nào của đường lối kháng chiến?",
     "options": [
-      "ĐOÀN KẾT TOÀN DÂN, GIẢI PHÓNG DÂN TỘC.",
-      "ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC.",
-      "ĐOÀN KẾT VÔ SẢN, XÂY DỰNG NƯỚC NHÀ.",
-      "ĐOÀN KẾT DÂN TỘC, ĐÁNH ĐỔ ĐẾ QUỐC."
+      "Kháng chiến lâu dài",
+      "Dựa vào sức mình là chính",
+      "Đánh nhanh, thắng nhanh",
+      "Kháng chiến toàn diện"
     ],
-    "answer": 1,
-    "explain": "Trong lời kết thúc buổi ra mắt Đảng Lao động Việt Nam ngày 3-3-1951, Hồ Chí Minh xác định mục đích của Đảng là “ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC”. Điều này thể hiện đại đoàn kết là mục tiêu, nhiệm vụ hàng đầu của Đảng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.1.b – Đại đoàn kết là mục tiêu, nhiệm vụ hàng đầu; trang 95 (số trang in)."
+    "answer": 3,
+    "explain": "Làng này đánh địch cả về quân sự, kinh tế, văn hóa, chính trị.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 80 (số trang của tệp PDF, không phải số trang in). Trích: “Kháng chiến toàn diện là đánh địch trên mọi lĩnh vực, mọi mặt trận không chỉ bằng quân sự” (GT, tr. PDF 80)"
   },
   {
-    "q": "Khái niệm 'Nhân dân' trong tư tưởng Hồ Chí Minh về đại đoàn kết toàn dân tộc được hiểu như thế nào?",
+    "q": "Cụ già đào hầm, phụ nữ tải đạn, thiếu niên làm liên lạc, bộ đội trực tiếp chiến đấu. Hình ảnh này nói lên điều gì về cuộc kháng chiến?",
     "options": [
-      "Chỉ bao gồm giai cấp công nhân và nông dân lao động.",
-      "Chỉ bao gồm nhân dân lao động sinh sống ở trong nước.",
-      "Toàn thể người Việt Nam yêu nước ở các giai cấp, tầng lớp, dân tộc, tôn giáo, lứa tuổi, ở trong nước lẫn ngoài nước.",
-      "Toàn bộ quần chúng nhân dân có trình độ giác ngộ cách mạng cao."
+      "Kháng chiến chỉ diễn ra ở nông thôn",
+      "Quân đội không giữ vai trò nòng cốt",
+      "Ta chỉ dựa vào dân, không cần bộ đội",
+      "Mọi người dân đều góp sức đánh giặc"
     ],
-    "answer": 2,
-    "explain": "Chủ thể của khối đại đoàn kết là toàn thể nhân dân, tất cả người Việt Nam yêu nước thuộc các giai cấp, tầng lớp, dân tộc, tôn giáo và lứa tuổi. Người Việt Nam trong và ngoài nước đều có thể tham gia nếu có lòng phụng sự Tổ quốc và phục vụ nhân dân.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.2.a – Chủ thể của khối đại đoàn kết toàn dân tộc; trang 95–96 (số trang in)."
+    "answer": 3,
+    "explain": "Đây là kháng chiến toàn dân, trong đó quân đội vẫn làm nòng cốt.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 80 (số trang của tệp PDF, không phải số trang in). Trích: “Kháng chiến toàn dân là đem toàn bộ sức dân, tài dân, lực dân; động viên toàn dân tích cực tham gia kháng chiến” (GT, tr. PDF 80)"
   },
   {
-    "q": "Lực lượng nào được Hồ Chí Minh xác định là nền tảng (cốt lõi) của khối đại đoàn kết toàn dân tộc?",
+    "q": "Lúc đầu, Pháp mạnh hơn ta nhiều về vũ khí. Vì sao đánh lâu dài lại là lựa chọn hợp lý?",
     "options": [
-      "Giai cấp công nhân và đội ngũ trí thức.",
-      "Giai cấp nông dân và tiểu tư sản.",
-      "Liên minh công nhân - nông dân - trí thức.",
-      "Giai cấp công nhân và tư sản dân tộc."
+      "Ta có thời gian chuyển từ yếu thành mạnh",
+      "Chiến tranh càng kéo dài thì càng có lợi cho ta",
+      "Ta có thời gian chờ nước khác đánh thay",
+      "Pháp sẽ tự rút quân dù ta không tiến công"
     ],
-    "answer": 2,
-    "explain": "Giáo trình xác định lực lượng làm nền tảng cho khối đại đoàn kết toàn dân tộc là công nhân, nông dân và trí thức. Nền tảng được củng cố vững chắc thì khối đại đoàn kết càng có thể mở rộng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.2.b – Nền tảng của khối đại đoàn kết toàn dân tộc; trang 96 (số trang in)."
+    "answer": 0,
+    "explain": "Đánh lâu dài để thay đổi tương quan lực lượng, không phải kéo dài vô hạn.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 80 (số trang của tệp PDF, không phải số trang in). Trích: “lấy thời gian là lực lượng vật chất để chuyển hóa yếu thành mạnh” (GT, tr. PDF 80)"
   },
   {
-    "q": "Yếu tố nào được Hồ Chí Minh coi là 'hạt nhân' quyết định sự vững chắc của khối đại đoàn kết toàn dân tộc?",
+    "q": "So với chiến dịch Việt Bắc 1947, điểm khác nổi bật của chiến dịch Biên giới 1950 là gì?",
     "options": [
-      "Sự ủng hộ của các nước xã hội chủ nghĩa.",
-      "Sự đoàn kết và thống nhất trong Đảng.",
-      "Trình độ dân trí của người dân được nâng cao.",
-      "Tiềm lực kinh tế và quân sự mạnh mẽ."
-    ],
-    "answer": 1,
-    "explain": "Hồ Chí Minh đặc biệt chú trọng sự đoàn kết và thống nhất trong Đảng, coi đó là hạt nhân và điều kiện cho sự đoàn kết trong xã hội. Đảng đoàn kết và dân tộc đoàn kết tạo nên sức mạnh bên trong của cách mạng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.2.b – Nền tảng của khối đại đoàn kết toàn dân tộc; trang 96 (số trang in)."
-  },
-  {
-    "q": "Theo Hồ Chí Minh, điểm quy tụ tối cao để tập hợp mọi tầng lớp, giai cấp vào Mặt trận dân tộc thống nhất là gì?",
-    "options": [
-      "Lợi ích riêng của giai cấp công nhân.",
-      "Lợi ích tối cao của dân tộc và lợi ích căn bản của nhân dân lao động.",
-      "Ý chí của các nhà lãnh đạo cách mạng.",
-      "Sự đồng nhất về tôn giáo và tín ngưỡng."
-    ],
-    "answer": 1,
-    "explain": "Xây dựng khối đại đoàn kết phải lấy lợi ích chung làm điểm quy tụ, đồng thời tôn trọng những lợi ích khác biệt chính đáng. Lợi ích tối cao của dân tộc và lợi ích căn bản của nhân dân lao động là cơ sở tập hợp các lực lượng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.3 – Điều kiện để xây dựng khối đại đoàn kết toàn dân tộc; trang 97 (số trang in)."
-  },
-  {
-    "q": "Để xây dựng khối đại đoàn kết toàn dân tộc, Hồ Chí Minh đòi hỏi phải có thái độ ứng xử như thế nào đối với con người?",
-    "options": [
-      "Kiểm tra nghiêm ngặt quá khứ của từng cá nhân.",
-      "Có lòng khoan dung, độ lượng với con người, trân trọng phần thiện dù nhỏ nhất.",
-      "Chỉ kết nạp những người có lý lịch thuần nông hoặc công nhân.",
-      "Loại bỏ những người từng mắc sai lầm ra khỏi khối đoàn kết."
-    ],
-    "answer": 1,
-    "explain": "Hồ Chí Minh cho rằng mỗi người đều có ưu điểm và khuyết điểm. Vì lợi ích cách mạng, cần khoan dung, độ lượng, trân trọng phần thiện dù nhỏ nhất ở mỗi người để tập hợp rộng rãi các lực lượng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.3 – Điều kiện để xây dựng khối đại đoàn kết toàn dân tộc; trang 97 (số trang in)."
-  },
-  {
-    "q": "Hồ Chí Minh sử dụng hình ảnh nào để ví nôm na về việc trong xã hội có người này người khác nhưng đều cùng chung dòng giống?",
-    "options": [
-      "Cây có cội, nước có nguồn.",
-      "Năm ngón tay cũng có ngón ngắn ngón dài, nhưng đều hội nhau lại nơi bàn tay.",
-      "Lá lành bọc lá rách.",
-      "Bầu ơi thương lấy bí cùng."
-    ],
-    "answer": 1,
-    "explain": "Hồ Chí Minh dùng hình ảnh năm ngón tay có ngón ngắn, ngón dài nhưng đều hội lại nơi bàn tay để nói rằng mỗi người tuy khác nhau nhưng cùng thuộc về một dân tộc. Vì vậy, cần khoan hồng, đại độ để xây dựng đoàn kết.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.3 – Điều kiện để xây dựng khối đại đoàn kết toàn dân tộc; trang 97 (số trang in)."
-  },
-  {
-    "q": "Phương châm nào được Hồ Chí Minh nêu ra để xử lý các điểm khác biệt về lợi ích riêng giữa các thành viên trong Mặt trận?",
-    "options": [
-      "Tuyệt đối hóa cái chung.",
-      "Cầu đồng tồn dị (Tìm điểm chung, bảo tồn điểm khác biệt không trái lợi ích chung).",
-      "Đấu tranh triệt hạ khác biệt.",
-      "Bỏ qua mọi nguyên tắc."
-    ],
-    "answer": 1,
-    "explain": "Trong Mặt trận, các thành viên có điểm tương đồng và khác biệt về lợi ích. Phương châm “cầu đồng tồn dị” là lấy cái chung hạn chế cái riêng, cái khác biệt để đi đến sự nhất trí, đồng thời tôn trọng lợi ích riêng chính đáng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.4.b – Nguyên tắc xây dựng và hoạt động của Mặt trận dân tộc thống nhất; trang 99 (số trang in)."
-  },
-  {
-    "q": "Theo Hồ Chí Minh, mối quan hệ giữa đoàn kết và đấu tranh nội bộ trong Mặt trận dân tộc thống nhất phải như thế nào?",
-    "options": [
-      "Đấu tranh gay gắt để loại bỏ người khác biệt.",
-      "Đoàn kết một chiều, không được đấu tranh phê bình.",
-      "Đoàn kết đi đôi với đấu tranh chân thành, thân ái để đi đến sự thống nhất mới.",
-      "Chỉ đoàn kết khi không có sự bất đồng."
+      "Ta phản công khi địch đánh lên căn cứ địa",
+      "Ta đánh vào tập đoàn cứ điểm mạnh nhất",
+      "Ta chủ động mở chiến dịch tiến công địch",
+      "Ta buộc Pháp phải ngồi vào bàn đàm phán"
     ],
     "answer": 2,
-    "explain": "Đoàn kết trong Mặt trận phải lâu dài, chặt chẽ, thật sự và chân thành. Đoàn kết gắn với đấu tranh, học hỏi cái tốt, phê bình cái chưa tốt trên lập trường thân ái, vì nước, vì dân để cùng tiến bộ.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.4.b – Nguyên tắc xây dựng và hoạt động của Mặt trận dân tộc thống nhất; trang 99–100 (số trang in)."
+    "explain": "Năm 1947 Pháp tiến công, ta phản công; năm 1950 ta là bên chủ động.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 85 (số trang của tệp PDF, không phải số trang in). Trích: “Đây là chiến dịch quân sự lớn, quan trọng đầu tiên do quân ta chủ động mở” (GT, tr. PDF 85)"
   },
   {
-    "q": "Các tổ chức đoàn thể (Công đoàn, Nông hội, Đoàn Thanh niên...) đóng vai trò gì trong khối đại đoàn kết?",
+    "q": "Vì sao việc khai thông biên giới Việt – Trung năm 1950 giúp cuộc kháng chiến thoát thế bị bao vây?",
     "options": [
-      "Hoạt động độc lập, không chịu sự chỉ đạo của Mặt trận.",
-      "Tập hợp, vận động quần chúng và gắn kết Đảng với nhân dân, nhân dân với Chính phủ.",
-      "Thay thế hoàn toàn vai trò của chính quyền địa phương.",
-      "Chỉ thực hiện nhiệm vụ văn hóa - thể thao."
+      "Ta nối liền được Việt Bắc với các vùng tự do ở Nam Bộ",
+      "Ta nối được với Trung Quốc và các nước xã hội chủ nghĩa",
+      "Pháp phải rút hết quân khỏi đồng bằng và trung du Bắc Bộ",
+      "Mỹ phải chấm dứt viện trợ quân sự cho Pháp ở Đông Dương"
     ],
     "answer": 1,
-    "explain": "Các đoàn thể, tổ chức quần chúng tập hợp, giáo dục, vận động nhân dân tham gia cách mạng và bảo vệ quyền lợi của mình. Khi được quy tụ trong Mặt trận dân tộc thống nhất, chúng là sợi dây gắn kết Đảng với nhân dân và tạo mối liên hệ mật thiết giữa nhân dân với Chính phủ.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.5 – Phương thức xây dựng khối đại đoàn kết dân tộc; trang 100–101 (số trang in)."
+    "explain": "Biên giới mở ra đường liên lạc và giúp đỡ từ bên ngoài.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 85 (số trang của tệp PDF, không phải số trang in). Trích: “tạo hành lang rộng mở quan hệ thông thương với Trung Quốc và các nước xã hội chủ nghĩa” (GT, tr. PDF 85)"
   },
   {
-    "q": "Theo Hồ Chí Minh, khối đại đoàn kết toàn dân tộc trở thành lực lượng to lớn, có sức mạnh khi nào?",
+    "q": "Nava muốn gom quân thành những “quả đấm thép”. Cuối 1953, đầu 1954, ta lại đánh ở Lai Châu, Trung Lào, Tây Nguyên, Thượng Lào. Cách đánh này nhằm mục đích gì?",
     "options": [
-      "Khi được trang bị vũ khí hiện đại.",
-      "Khi được tập hợp, tổ chức thành một khối vững chắc trong Mặt trận dân tộc thống nhất.",
-      "Khi nhận được viện trợ lớn từ nước ngoài.",
-      "Khi xóa bỏ hoàn toàn các tôn giáo."
-    ],
-    "answer": 1,
-    "explain": "Khối đại đoàn kết toàn dân tộc chỉ trở thành lực lượng to lớn và có sức mạnh khi được tập hợp, tổ chức thành một khối vững chắc. Theo Hồ Chí Minh, hình thức tổ chức đó là Mặt trận dân tộc thống nhất.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, I.4.a – Mặt trận dân tộc thống nhất; trang 98 (số trang in)."
-  },
-  {
-    "q": "Theo Hồ Chí Minh, thực hiện đoàn kết quốc tế giúp tạo sức mạnh tổng hợp cho cách mạng bằng cách nào?",
-    "options": [
-      "Để thu hút tối đa nguồn viện trợ tài chính.",
-      "Nhằm kết hợp sức mạnh dân tộc với sức mạnh thời đại, tạo sức mạnh tổng hợp cho cách mạng.",
-      "Để phụ thuộc vào sự bảo hộ của các cường quốc.",
-      "Để truyền bá tư tưởng ra nước ngoài."
-    ],
-    "answer": 1,
-    "explain": "Thực hiện đoàn kết quốc tế giúp tập hợp lực lượng bên ngoài, tranh thủ sự đồng tình, ủng hộ và giúp đỡ của bạn bè quốc tế. Qua đó, cách mạng Việt Nam kết hợp sức mạnh dân tộc với sức mạnh thời đại để tạo sức mạnh tổng hợp.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.1.a – Sự cần thiết phải đoàn kết quốc tế; trang 101–102 (số trang in)."
-  },
-  {
-    "q": "Sức mạnh dân tộc theo tư tưởng Hồ Chí Minh bao gồm những yếu tố cốt lõi nào?",
-    "options": [
-      "Công nghệ hiện đại và quân đội đông đảo.",
-      "Chủ nghĩa yêu nước, ý thức tự lực tự cường và sức mạnh đại đoàn kết toàn dân.",
-      "Tài nguyên thiên nhiên phong phú.",
-      "Vị trí địa lý chiến lược."
-    ],
-    "answer": 1,
-    "explain": "Sức mạnh dân tộc là tổng hợp các yếu tố vật chất và tinh thần. Trước hết đó là sức mạnh của chủ nghĩa yêu nước, ý thức tự lực, tự cường, tinh thần đoàn kết và ý chí đấu tranh bất khuất vì độc lập, tự do.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.1.a – Sự cần thiết phải đoàn kết quốc tế; trang 102 (số trang in)."
-  },
-  {
-    "q": "Theo tư tưởng Hồ Chí Minh, những lực lượng quốc tế nào cần được đoàn kết?",
-    "options": [
-      "Các tập đoàn tư bản xuyên quốc gia.",
-      "Phong trào cộng sản và công nhân quốc tế, phong trào đấu tranh giải phóng dân tộc, phong trào hòa bình và dân chủ thế giới.",
-      "Các tổ chức tài chính quốc tế.",
-      "Liên minh quân sự các nước lớn."
-    ],
-    "answer": 1,
-    "explain": "Giáo trình xác định các lực lượng đoàn kết quốc tế gồm phong trào cộng sản và công nhân quốc tế, phong trào đấu tranh giải phóng dân tộc và phong trào hòa bình, dân chủ thế giới, trước hết là phong trào chống chiến tranh của nhân dân các nước đang xâm lược Việt Nam.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.2.a – Các lực lượng cần đoàn kết; trang 103 (số trang in)."
-  },
-  {
-    "q": "Hồ Chí Minh đã sớm xác định vị thế của cách mạng Việt Nam đối với cách mạng thế giới như thế nào?",
-    "options": [
-      "Cách mạng Việt Nam biệt lập với thế giới.",
-      "Cách mạng Việt Nam là một bộ phận khăng khít của cách mạng thế giới.",
-      "Cách mạng Việt Nam đứng trên cách mạng các nước khác.",
-      "Cách mạng Việt Nam hoàn toàn phụ thuộc vào chỉ thị từ bên ngoài."
-    ],
-    "answer": 1,
-    "explain": "Ngay từ khi tìm thấy con đường cứu nước, Hồ Chí Minh đã xác định cách mạng Việt Nam là một bộ phận của cách mạng thế giới. Cách mạng Việt Nam muốn thành công phải đoàn kết chặt chẽ với phong trào cách mạng thế giới.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.1.a – Sự cần thiết phải đoàn kết quốc tế; trang 102 (số trang in)."
-  },
-  {
-    "q": "Đối với các dân tộc bị áp bức ở thuộc địa, Hồ Chí Minh kêu gọi đoàn kết nhằm mục tiêu gì?",
-    "options": [
-      "Cạnh tranh kinh tế với các nước tư bản.",
-      "Giữ vững ngọn cờ chống chủ nghĩa đế quốc, thực dân để giành độc lập, tự do.",
-      "Thay đổi thể chế chính trị theo mô hình phương Tây.",
-      "Xóa bỏ ranh giới quốc gia."
-    ],
-    "answer": 1,
-    "explain": "Hồ Chí Minh chủ trương đoàn kết các dân tộc thuộc địa trong cuộc đấu tranh chống chủ nghĩa đế quốc. Đối với các dân tộc trên thế giới, Người giương cao ngọn cờ độc lập, tự do và bình đẳng giữa các dân tộc.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.2.a và II.3.a – Lực lượng và nguyên tắc đoàn kết quốc tế; trang 104, 106 (số trang in)."
-  },
-  {
-    "q": "Hồ Chí Minh chủ trương đoàn kết với lực lượng yêu chuộng hòa bình và tiến bộ thế giới nhằm mục đích gì?",
-    "options": [
-      "Nhờ họ giải quyết tranh chấp hộ Việt Nam.",
-      "Tranh thủ sự đồng tình, ủng hộ rộng rãi của nhân loại tiến bộ đối với cuộc đấu tranh chính nghĩa của Việt Nam.",
-      "Nhập khẩu văn hóa ngoại lai.",
-      "Vay nợ nước ngoài với lãi suất thấp."
-    ],
-    "answer": 1,
-    "explain": "Hồ Chí Minh gắn cuộc đấu tranh vì độc lập của Việt Nam với mục tiêu bảo vệ hòa bình, tự do và công lý. Qua đó, Người tranh thủ sự đồng tình, ủng hộ của các lực lượng tiến bộ trên thế giới đối với cuộc đấu tranh chính nghĩa của nhân dân Việt Nam.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.2.a và II.3.a – Lực lượng và nguyên tắc đoàn kết quốc tế; trang 104, 107 (số trang in)."
-  },
-  {
-    "q": "Trong hai cuộc kháng chiến chống Pháp và Mỹ, Hồ Chí Minh đã chỉ đạo xây dựng Mặt trận nào ở cấp độ khu vực Đông Dương?",
-    "options": [
-      "Mặt trận Đông Nam Á hòa bình.",
-      "Mặt trận đoàn kết Việt - Lào - Campuchia.",
-      "Liên minh Chiến đấu Đông Dương.",
-      "Khối Hiệp ước Á Châu."
-    ],
-    "answer": 1,
-    "explain": "Trong kháng chiến chống thực dân Pháp và đế quốc Mỹ, Hồ Chí Minh chỉ đạo xây dựng Mặt trận nhân dân ba nước Đông Dương. Đây là hình thức đoàn kết ở cấp độ Việt Nam – Lào – Campuchia.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.2.b – Hình thức tổ chức đoàn kết quốc tế; trang 105 (số trang in)."
-  },
-  {
-    "q": "Hồ Chí Minh đã phát triển hệ thống tư tưởng đoàn kết quốc tế thành mấy tầng nấc Mặt trận?",
-    "options": [
-      "2 tầng nấc.",
-      "3 tầng nấc.",
-      "4 tầng nấc (Đại đoàn kết toàn dân tộc, Việt-Lào-Campuchia, Á-Phi, Nhân dân thế giới).",
-      "5 tầng nấc."
+      "Giành ngay quyền kiểm soát các đô thị lớn",
+      "Kéo dài thời gian chờ Hội nghị Giơnevơ họp",
+      "Buộc địch phân tán lực lượng để đối phó",
+      "Nhử quân Mỹ trực tiếp tham chiến ở Lào"
     ],
     "answer": 2,
-    "explain": "Tư tưởng đoàn kết của Hồ Chí Minh định hướng hình thành bốn tầng mặt trận: Mặt trận đại đoàn kết dân tộc; Mặt trận đoàn kết Việt Nam – Lào – Campuchia; Mặt trận nhân dân Á – Phi đoàn kết với Việt Nam; Mặt trận nhân dân thế giới đoàn kết với Việt Nam chống đế quốc xâm lược.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.2.b – Hình thức tổ chức đoàn kết quốc tế; trang 105 (số trang in)."
+    "explain": "Địch phải chia quân thì “quả đấm thép” mất tác dụng.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 90 (số trang của tệp PDF, không phải số trang in). Trích: “giữ vững thế chủ động, buộc địch phải phân tán lực lượng để đối phó” (GT, tr. PDF 90)"
   },
   {
-    "q": "Nguyên tắc đầu tiên khi thực hiện đoàn kết quốc tế theo tư tưởng Hồ Chí Minh là gì?",
+    "q": "Ta thắng ở Điện Biên Phủ ngày 7-5-1954; ngày 8-5-1954, đoàn Việt Nam đến Hội nghị Giơnevơ. Hai sự kiện này cho thấy điều gì?",
     "options": [
-      "Tuân thủ tuyệt đối chỉ thị của nước lớn.",
-      "Đoàn kết trên cơ sở thống nhất mục tiêu và lợi ích; có lý, có tình.",
-      "Chấp nhận đánh đổi chủ quyền lấy hòa bình.",
-      "Đặt lợi ích quốc tế lên trên lợi ích quốc gia."
+      "Mặt trận quân sự và ngoại giao không liên quan với nhau",
+      "Đàm phán có thể thay thế cho thắng lợi trên chiến trường",
+      "Thắng lợi quân sự tạo thế mạnh trên bàn đàm phán",
+      "Kết quả đàm phán quyết định thắng lợi ở Điện Biên Phủ"
     ],
-    "answer": 1,
-    "explain": "Muốn đoàn kết quốc tế, cần tìm những điểm tương đồng về mục tiêu và lợi ích giữa các dân tộc, lực lượng tiến bộ và phong trào cách mạng thế giới. Hồ Chí Minh chủ trương thực hiện đoàn kết trên cơ sở đó, có lý, có tình.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.3.a – Đoàn kết trên cơ sở thống nhất mục tiêu và lợi ích; có lý, có tình; trang 106 (số trang in)."
+    "answer": 2,
+    "explain": "Chiến thắng trên chiến trường nâng vị thế của ta khi đàm phán.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 92 (số trang của tệp PDF, không phải số trang in). Trích: “đến Hội nghị với tư thế một dân tộc chiến thắng” (GT, tr. PDF 92)"
   },
   {
-    "q": "Khẩu hiệu ngoại giao nổi tiếng thể hiện nguyên tắc mở rộng đoàn kết quốc tế của Hồ Chí Minh là gì?",
+    "q": "Vì sao thắng lợi của Việt Nam năm 1954 có sức cổ vũ lớn đối với các dân tộc thuộc địa khác?",
     "options": [
-      "Đổi mới hay là chết.",
-      "Làm bạn với tất cả mọi nước dân chủ và không gây thù oán với một ai.",
-      "Chỉ hợp tác với các nước xã hội chủ nghĩa.",
-      "Đứng trung lập trong mọi xung đột."
+      "Nó cho thấy nước nhỏ có thể thắng cường quốc thực dân",
+      "Nó cho thấy thuộc địa chỉ thắng khi được nước lớn đánh thay",
+      "Nó làm chế độ thuộc địa ở mọi châu lục chấm dứt ngay lập tức",
+      "Nó khiến Pháp tự nguyện trao trả độc lập cho mọi thuộc địa"
     ],
-    "answer": 1,
-    "explain": "Sau khi Việt Nam giành được độc lập, Hồ Chí Minh nêu chính sách đối ngoại là “làm bạn với tất cả mọi nước dân chủ và không gây thù oán với một ai”. Chính sách này gắn với tôn trọng độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ và quyền tự quyết của các dân tộc.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.3.a – Đoàn kết trên cơ sở thống nhất mục tiêu và lợi ích; có lý, có tình; trang 106 (số trang in)."
+    "answer": 0,
+    "explain": "Việt Nam là bằng chứng thực tế rằng các dân tộc bị áp bức có thể thắng.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 93 (số trang của tệp PDF, không phải số trang in). Trích: “một nước thuộc địa nhỏ bé đã đánh thắng một cường quốc thực dân, nó có tác dụng cổ vũ mạnh mẽ phong trào đấu tranh vì hòa bình, dân chủ và tiến bộ” (GT, tr. PDF 93)"
   },
   {
-    "q": "Đối với phong trào cộng sản và công nhân quốc tế, Hồ Chí Minh giương cao ngọn cờ nào để xây dựng sự đoàn kết?",
+    "q": "Có ý kiến cho rằng: “Việt Nam thắng chỉ vì quân Pháp yếu”. Dữ kiện nào bác bỏ ý kiến này thuyết phục nhất?",
     "options": [
-      "Chủ nghĩa dân tộc hẹp hòi.",
-      "Độc lập dân tộc gắn liền với chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác - Lênin và chủ nghĩa quốc tế vô sản.",
-      "Chủ nghĩa cơ hội tả khuynh.",
-      "Chủ nghĩa thực dụng kinh tế."
+      "Pháp nhiều lần thay tướng chỉ huy ở Đông Dương",
+      "Pháp gặp khó khăn kinh tế sau chiến tranh thế giới",
+      "Pháp có quân đội nhà nghề, vũ khí hiện đại",
+      "Pháp phải đưa quân sang một nơi rất xa nước mình"
     ],
-    "answer": 1,
-    "explain": "Đối với phong trào cộng sản và công nhân quốc tế, Hồ Chí Minh giương cao ngọn cờ độc lập dân tộc gắn liền với chủ nghĩa xã hội, thực hiện đoàn kết thống nhất trên nền tảng chủ nghĩa Mác – Lênin và chủ nghĩa quốc tế vô sản, có lý, có tình.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.3.a – Đoàn kết trên cơ sở thống nhất mục tiêu và lợi ích; có lý, có tình; trang 106 (số trang in)."
+    "answer": 2,
+    "explain": "Ba phương án còn lại nói về khó khăn của Pháp, nên không bác bỏ được ý kiến trên.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 93 (số trang của tệp PDF, không phải số trang in). Trích: “quân đội nhà nghề có tiềm lực quân sự và kinh tế hùng mạnh với các trang bị vũ khí, công nghệ khoa học kỹ thuật tiên tiến, hiện đại” (GT, tr. PDF 93)"
   },
   {
-    "q": "Hồ Chí Minh nêu khẩu hiệu nào để khẳng định tinh thần tự lực cánh sinh trong đấu tranh cách mạng?",
+    "q": "Miền Bắc được giải phóng có ý nghĩa thiết thực nhất nào đối với cuộc đấu tranh thống nhất đất nước sau năm 1954?",
     "options": [
-      "Chờ thời cơ đến.",
-      "Tự lực cánh sinh, dựa vào sức mình là chính.",
-      "Đoàn kết là tất cả.",
-      "Ngoại giao quyết định thắng lợi."
+      "Tổng tuyển cử chắc chắn diễn ra đúng thời hạn",
+      "Cả nước có hậu phương để chi viện miền Nam",
+      "Đất nước được thống nhất ngay trong năm 1954",
+      "Miền Nam không cần tiếp tục đấu tranh nữa"
     ],
     "answer": 1,
-    "explain": "Hồ Chí Minh nhấn mạnh nội lực là nhân tố quyết định, còn nguồn lực bên ngoài chỉ phát huy tác dụng thông qua nguồn lực bên trong. Vì vậy, Người nêu khẩu hiệu “Tự lực cánh sinh, dựa vào sức mình là chính”.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.3.b – Đoàn kết trên cơ sở độc lập, tự chủ; trang 107 (số trang in)."
+    "explain": "Miền Bắc là chỗ dựa về người và của cho miền Nam.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 93 (số trang của tệp PDF, không phải số trang in). Trích: “xây dựng, bảo vệ vững chắc miền Bắc thành hậu phương lớn, chi viện cho tiền tuyến lớn miền Nam” (GT, tr. PDF 93)"
   },
   {
-    "q": "Hồ Chí Minh đã dùng hình ảnh so sánh nào để nói về mối quan hệ giữa thực lực quốc gia và hiệu quả công tác ngoại giao?",
+    "q": "Nhận xét nào đánh giá đúng mức kết quả của cuộc kháng chiến khi kết thúc năm 1954?",
     "options": [
-      "Thực lực là gốc, ngoại giao là lá.",
-      "Thực lực là cái chiêng, ngoại giao là cái tiếng; chiêng có to thì tiếng mới lớn.",
-      "Thực lực là con thuyền, ngoại giao là dòng sông.",
-      "Thực lực là bàn tay, ngoại giao là ngón tay."
+      "Hai bên hòa nhau vì không bên nào đạt mục tiêu",
+      "Thắng lợi trọn vẹn vì cả nước đã được giải phóng",
+      "Chưa phải thắng lợi vì Pháp vẫn giữ được miền Bắc",
+      "Thắng lợi lớn nhưng đất nước chưa thống nhất"
     ],
-    "answer": 1,
-    "explain": "Hồ Chí Minh dùng hình ảnh thực lực là cái chiêng, ngoại giao là cái tiếng; chiêng có to thì tiếng mới lớn. Hình ảnh này nhấn mạnh phải có thực lực thì hoạt động ngoại giao mới có hiệu quả.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.3.b – Đoàn kết trên cơ sở độc lập, tự chủ; trang 107 (số trang in)."
+    "answer": 3,
+    "explain": "Miền Bắc giải phóng, nhưng miền Nam còn do đối phương kiểm soát.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 95 (số trang của tệp PDF, không phải số trang in). Trích: “miền Bắc được hoàn toàn giải phóng phát triển theo con đường xã hội chủ nghĩa, miền Nam do chính quyền đối phương quản lý” (GT, tr. PDF 95)"
   },
   {
-    "q": "Theo Hồ Chí Minh, một dân tộc không tự lực cánh sinh mà chỉ ngồi chờ dân tộc khác giúp đỡ thì kết quả sẽ ra sao?",
+    "q": "Đất nước còn chia cắt, nhưng kết quả Hội nghị Giơnevơ vẫn là chỗ dựa pháp lý cho cuộc đấu tranh về sau. Vì sao?",
     "options": [
-      "Vẫn giành được tự do lâu dài.",
-      "Không xứng đáng được hưởng độc lập.",
-      "Sẽ nhanh chóng trở thành cường quốc.",
-      "Được cộng đồng quốc tế tôn trọng."
+      "Mỹ đã ký tên và cam kết không có mặt ở miền Nam",
+      "Quốc tế đã công nhận các quyền dân tộc cơ bản của ta",
+      "Các nước lớn đã nhận đứng ra tổ chức tổng tuyển cử",
+      "Pháp đã đồng ý bồi thường chiến tranh cho ba nước"
     ],
     "answer": 1,
-    "explain": "Hồ Chí Minh cho rằng một dân tộc không tự lực cánh sinh mà chỉ ngồi chờ dân tộc khác giúp đỡ thì không xứng đáng được độc lập. Đoàn kết quốc tế phải dựa trên tinh thần độc lập, tự chủ, không ỷ lại.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.3.b – Đoàn kết trên cơ sở độc lập, tự chủ; trang 107 (số trang in)."
+    "explain": "Riêng đại biểu Mỹ không ký Tuyên bố cuối cùng (GT, tr. PDF 92).",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 93 (số trang của tệp PDF, không phải số trang in). Trích: “Đây là văn bản pháp lý quốc tế đầu tiên công nhận các quyền dân tộc cơ bản của nhân dân Việt Nam, Lào và Campuchia” (GT, tr. PDF 93)"
   },
   {
-    "q": "Việc kết hợp giữa chủ nghĩa yêu nước chân chính với chủ nghĩa quốc tế vô sản trong sáng giúp cách mạng Việt Nam tránh được nguy cơ nào?",
+    "q": "Điều này cho thấy cách làm nào?",
     "options": [
-      "Nguy cơ tụt hậu kinh tế.",
-      "Chủ nghĩa cơ hội, chủ nghĩa vị kỷ dân tộc và chủ nghĩa sôvanh.",
-      "Nguy cơ mất đi bản sắc văn hóa.",
-      "Nguy cơ bị cấm vận thương mại."
+      "Dựa vào nội lực, tranh thủ thêm sức mạnh quốc tế",
+      "Dựa vào nội lực, không nhận sự giúp đỡ từ bên ngoài",
+      "Chờ có đủ viện trợ rồi mới đẩy mạnh kháng chiến",
+      "Dựa vào viện trợ, coi nội lực là phần bổ sung thêm"
     ],
-    "answer": 1,
-    "explain": "Hồ Chí Minh yêu cầu các đảng cộng sản kiên trì chống chủ nghĩa cơ hội, chủ nghĩa vị kỷ dân tộc và chủ nghĩa sôvanh, vì các khuynh hướng đó làm suy yếu sự đoàn kết, thống nhất. Kết hợp chủ nghĩa yêu nước chân chính với chủ nghĩa quốc tế vô sản là yêu cầu của đoàn kết quốc tế.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.1.b – Góp phần cùng nhân dân thế giới thực hiện thắng lợi các mục tiêu cách mạng của thời đại; trang 103 (số trang in)."
+    "answer": 0,
+    "explain": "Nội lực là chính, ngoại lực làm tăng thêm sức mạnh.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 94 (số trang của tệp PDF, không phải số trang in). Trích: “Kết hợp sức mạnh nội lực của nhân dân Việt Nam với việc tranh thủ tối đa những điều kiện thuận lợi của quốc tế” (GT, tr. PDF 94)"
   },
   {
-    "q": "Đảng ta xác định vị trí của khối đại đoàn kết toàn dân tộc trong thời kỳ Đổi mới như thế nào?",
+    "q": "Năm 1953, giữa lúc chuẩn bị đánh lớn, Đảng phát động giảm tô và tiến hành cải cách ruộng đất. Việc này có tác dụng gì đối với tiền tuyến?",
     "options": [
-      "Là giải pháp tình thế để ứng phó với khủng hoảng.",
-      "Là đường lối chiến lược của cách mạng Việt Nam, là động lực và nguồn lực to lớn trong xây dựng và bảo vệ Tổ quốc.",
-      "Là nhiệm vụ riêng của Mặt trận Tổ quốc.",
-      "Là chính sách ưu tiên thứ yếu sau phát triển kinh tế."
+      "Số dân công phục vụ chiến dịch giảm bớt",
+      "Nông dân hăng hái góp người, góp của",
+      "Bộ đội có thêm thời gian để nghỉ ngơi",
+      "Trọng tâm chuyển từ quân sự sang kinh tế"
     ],
     "answer": 1,
-    "explain": "Đại hội XII của Đảng khẳng định đại đoàn kết toàn dân tộc là đường lối chiến lược của cách mạng Việt Nam, là động lực và nguồn lực to lớn trong xây dựng và bảo vệ Tổ quốc.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, III.1 – Quán triệt tư tưởng Hồ Chí Minh trong hoạch định chủ trương, đường lối của Đảng; trang 108 (số trang in)."
+    "explain": "Người dân được chia ruộng nên càng gắn bó với kháng chiến.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 89 (số trang của tệp PDF, không phải số trang in). Trích: “góp phần tích cực động viên sức người, sức của cho Chiến dịch Điện Biên Phủ” (GT, tr. PDF 89)"
   },
   {
-    "q": "Nghị quyết chuyên đề nào của Bộ Chính trị (Khóa VII, năm 1993) đã đánh dấu bước phát triển mới về đại đoàn kết toàn dân tộc?",
+    "q": "Nếu chỉ tập trung đánh giặc mà bỏ qua sản xuất, giáo dục và xây dựng chính quyền thì nguy cơ lớn nhất là gì?",
     "options": [
-      "Nghị quyết 01/NQ-TW.",
-      "Nghị quyết 07/NQ-TW về đại đoàn kết dân tộc và tăng cường Mặt trận dân tộc thống nhất.",
-      "Nghị quyết 12/NQ-TW.",
-      "Nghị quyết 05/NQ-TW."
+      "Hậu phương yếu, khó kháng chiến lâu dài",
+      "Các nước bạn không còn công nhận Việt Nam",
+      "Địch chuyển hết quân ra khỏi các đô thị lớn",
+      "Quân đội thiếu tướng lĩnh để chỉ huy chiến dịch"
     ],
-    "answer": 1,
-    "explain": "Ngày 2-11-1993, Bộ Chính trị khóa VII ban hành Nghị quyết 07/NQ-TW về đại đoàn kết dân tộc và tăng cường Mặt trận dân tộc thống nhất. Nghị quyết phản ánh tập trung quan điểm và tư tưởng đại đoàn kết của Hồ Chí Minh trong sự nghiệp đổi mới.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, III.1 – Quán triệt tư tưởng Hồ Chí Minh trong hoạch định chủ trương, đường lối của Đảng; trang 108 (số trang in)."
+    "answer": 0,
+    "explain": "Vì vậy kháng chiến phải đi đôi với kiến quốc.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 94 (số trang của tệp PDF, không phải số trang in). Trích: “xây dựng hậu phương-căn cứ địa vững chắc luôn là những nhiệm vụ cơ bản” (GT, tr. PDF 94)"
   },
   {
-    "q": "Yếu tố nào được Đảng chọn làm 'điểm tương đồng' để tập hợp khối đại đoàn kết toàn dân tộc hiện nay?",
+    "q": "Ta vừa mở chiến dịch bằng bộ đội chủ lực, vừa đẩy mạnh du kích trong vùng địch chiếm. Cách đánh này đẩy quân Pháp vào thế khó nào?",
     "options": [
-      "Trình độ học vấn của người dân.",
-      "Xây dựng nước Việt Nam hòa bình, độc lập, thống nhất, toàn vẹn lãnh thổ, dân giàu, nước mạnh, dân chủ, công bằng, văn minh.",
-      "Sự đồng nhất về quan điểm chính trị.",
-      "Thu nhập bình quân đầu người."
+      "Phải giao quyền chỉ huy cho quân đội Mỹ",
+      "Phải dồn toàn bộ quân về giữ biên giới",
+      "Phải bỏ vũ khí hiện đại để đánh du kích",
+      "Phải đối phó cả phía trước lẫn phía sau"
     ],
-    "answer": 1,
-    "explain": "Để phát huy sức mạnh đại đoàn kết toàn dân tộc, Đảng lấy mục tiêu xây dựng nước Việt Nam hòa bình, độc lập, thống nhất, toàn vẹn lãnh thổ, dân giàu, nước mạnh, dân chủ, công bằng, văn minh làm điểm tương đồng. Những khác biệt không trái với lợi ích chung cần được tôn trọng.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, III.1 – Quán triệt tư tưởng Hồ Chí Minh trong hoạch định chủ trương, đường lối của Đảng; trang 108–109 (số trang in)."
+    "answer": 3,
+    "explain": "Địch không có hậu phương an toàn nên phải căng quân ra giữ.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 94 (số trang của tệp PDF, không phải số trang in). Trích: “Kết hợp chiến tranh chính qui với chiến tranh du kích ở cả mặt trận chính diện và vùng sau lưng địch, vùng tạm bị chiếm.” (GT, tr. PDF 94)"
   },
   {
-    "q": "Trong giai đoạn hiện nay, khối đại đoàn kết toàn dân tộc tiếp tục được củng cố dựa trên nền tảng nào?",
+    "q": "Vận dụng tinh thần “đánh chắc, tiến chắc” vào một dự án lớn của nhóm, cách làm nào phù hợp nhất?",
     "options": [
-      "Liên minh giữa doanh nhân và nông dân.",
-      "Liên minh công nhân - nông dân - trí thức dưới sự lãnh đạo của Đảng.",
-      "Khối hợp tác giữa các tập đoàn kinh tế.",
-      "Sự liên kết giữa các tổ chức phi chính phủ."
+      "Chuẩn bị kỹ, làm chắc từng bước",
+      "Làm thật nhanh rồi sửa lỗi sau",
+      "Giữ kế hoạch cũ trong mọi tình huống",
+      "Chờ hết mọi rủi ro rồi mới bắt đầu"
     ],
-    "answer": 1,
-    "explain": "Đại đoàn kết toàn dân tộc được xây dựng trên nền tảng liên minh giai cấp công nhân với giai cấp nông dân và đội ngũ trí thức dưới sự lãnh đạo của Đảng. Nền tảng liên minh vững chắc góp phần mở rộng Mặt trận và phát huy sức mạnh đoàn kết.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, III.2 – Xây dựng khối đại đoàn kết toàn dân tộc trên nền tảng liên minh công – nông – trí thức dưới sự lãnh đạo của Đảng; trang 109 (số trang in)."
+    "answer": 0,
+    "explain": "Chắc từng bước, nhưng vẫn linh hoạt và hướng tới kết quả cuối cùng.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 94 (số trang của tệp PDF, không phải số trang in). Trích: “thắng từng bước tiến lên giành thắng lợi quyết định” (GT, tr. PDF 94)"
   },
   {
-    "q": "Nguyên tắc chỉ đạo xuyên suốt trong hoạt động đối ngoại và hội nhập quốc tế của Việt Nam hiện nay là gì?",
+    "q": "Một đơn vị có vũ khí tốt nhưng nhiều chiến sĩ chưa hiểu mình chiến đấu vì điều gì. Theo kinh nghiệm xây dựng lực lượng của Đảng, cần làm gì trước hết?",
     "options": [
-      "Chấp nhận hy sinh một phần quyền lực quốc gia.",
-      "Giữ vững độc lập, tự chủ, đặt lợi ích quốc gia - dân tộc lên hàng đầu.",
-      "Chạy theo xu hướng của các cường quốc.",
-      "Giao toàn bộ nền kinh tế cho thị trường quốc tế tự điều tiết."
+      "Huấn luyện thêm kỹ thuật bắn",
+      "Bổ sung thêm vũ khí mới",
+      "Giáo dục tư tưởng, chính trị",
+      "Tăng thêm quân số, biên chế"
     ],
-    "answer": 1,
-    "explain": "Trong hội nhập quốc tế, cần bảo đảm lợi ích quốc gia, giữ vững độc lập, tự chủ, tự lực, tự cường. Đồng thời, cần phát huy sức mạnh dân tộc làm cơ sở tranh thủ sự đồng tình, ủng hộ của các lực lượng bên ngoài.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, III.3 – Đại đoàn kết toàn dân tộc phải kết hợp với đoàn kết quốc tế; trang 109–110 (số trang in)."
+    "answer": 2,
+    "explain": "Vũ khí đã tốt; chỗ thiếu là mục tiêu, ý chí chiến đấu.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 94 (số trang của tệp PDF, không phải số trang in). Trích: “Xây dựng lực lượng vũ trang nhân dân trước hết và quan trọng nhất là về tư tưởng - chính trị” (GT, tr. PDF 94)"
   },
   {
-    "q": "Theo Hồ Chí Minh, mối quan hệ giữa nội lực và nguồn lực bên ngoài trong đoàn kết quốc tế được xác định như thế nào?",
+    "q": "Một địa phương liên tục vận động dân đóng góp nhưng không quan tâm đến đời sống của họ. Nếu kéo dài, cách làm này sai ở điểm nào?",
     "options": [
-      "Ngoại lực là quyết định, nội lực là hỗ trợ.",
-      "Nội lực là nhân tố quyết định, nguồn lực bên ngoài phát huy tác dụng thông qua nội lực.",
-      "Hai nguồn lực có vai trò hoàn toàn phụ thuộc vào nhau.",
-      "Chỉ cần nội lực, không cần ngoại lực."
+      "Học theo nước ngoài mà không xét thực tế ở ta",
+      "Huy động sức dân mà không bồi dưỡng sức dân",
+      "Chăm lo đời sống mà quên nhiệm vụ kháng chiến",
+      "Đề cao quân sự mà bỏ qua đấu tranh ngoại giao"
     ],
     "answer": 1,
-    "explain": "Theo Hồ Chí Minh, nội lực là nhân tố quyết định; nguồn lực ngoại sinh chỉ phát huy tác dụng thông qua nguồn lực nội sinh. Đoàn kết quốc tế nhằm tăng thêm nội lực chứ không thay thế sức mạnh của chính dân tộc.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, II.3.b – Đoàn kết trên cơ sở độc lập, tự chủ; trang 107 (số trang in)."
+    "explain": "Sức dân phải được nuôi dưỡng thì mới huy động được lâu dài.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 95 (số trang của tệp PDF, không phải số trang in). Trích: “giải quyết hài hòa, thỏa đáng mối quan hệ giữa huy động sức dân với bồi dưỡng, nâng cao sức dân” (GT, tr. PDF 95)"
   },
   {
-    "q": "Theo nội dung vận dụng tư tưởng Hồ Chí Minh về đại đoàn kết và đoàn kết quốc tế, mục tiêu xây dựng đất nước được xác định như thế nào?",
+    "q": "Một cán bộ sao chép nguyên mô hình của nước ngoài về xã mình và gặp phản ứng của người dân. Người này mắc lỗi gì?",
     "options": [
-      "Trở thành quốc gia xuất khẩu hàng hóa lớn nhất thế giới.",
-      "Xây dựng nước Việt Nam hòa bình, độc lập, thống nhất, toàn vẹn lãnh thổ, dân giàu, nước mạnh, dân chủ, công bằng, văn minh.",
-      "Duy trì vị thế quốc gia thu nhập trung bình thấp.",
-      "Mở rộng lãnh thổ ra bên ngoài."
+      "Bảo thủ, không chịu học hỏi bên ngoài",
+      "Cục bộ, chỉ lo cho lợi ích của xã mình",
+      "Nóng vội, coi thường sức mạnh đối phương",
+      "Giáo điều, không xét điều kiện tại chỗ"
+    ],
+    "answer": 3,
+    "explain": "Học hỏi là đúng, nhưng phải vận dụng phù hợp với thực tế.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 95 (số trang của tệp PDF, không phải số trang in). Trích: “học hỏi, tiếp thu, vận dụng kinh nghiệm của nước ngoài phải sáng tạo phù hợp với đặc điểm của Việt Nam” (GT, tr. PDF 95)"
+  },
+  {
+    "q": "Người dân mất lòng tin vì cán bộ địa phương nói nhiều, làm ít. Cách khắc phục nào phù hợp nhất với kinh nghiệm xây dựng Đảng trong kháng chiến?",
+    "options": [
+      "Giao toàn bộ công việc cho cấp trên xử lý",
+      "Cán bộ nêu gương bằng việc làm cụ thể",
+      "Tăng số buổi tuyên truyền tại địa phương",
+      "Kết nạp nhanh nhiều đảng viên mới hơn"
     ],
     "answer": 1,
-    "explain": "Đảng xác định mục tiêu xây dựng một nước Việt Nam hòa bình, độc lập, thống nhất, toàn vẹn lãnh thổ, dân giàu, nước mạnh, dân chủ, công bằng, văn minh. Phát huy đại đoàn kết và kết hợp với đoàn kết quốc tế nhằm tạo sức mạnh xây dựng, bảo vệ Tổ quốc và phát triển đất nước.",
-    "cite": "Giáo trình tư tưởng Hồ Chí Minh (2019), Chương V, III.1 và III.3 – Vận dụng tư tưởng Hồ Chí Minh về đại đoàn kết và đoàn kết quốc tế; trang 108–110 (số trang in)."
+    "explain": "Lòng tin đến từ hành động, không phải từ lời nói.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 95 (số trang của tệp PDF, không phải số trang in). Trích: “uy tín của Đảng và Chính phủ phải bằng hành động thực tế, bằng sự nêu gương” (GT, tr. PDF 95)"
+  },
+  {
+    "q": "Cuối năm 1950, dù đang cần thêm lực lượng, Đảng vẫn tạm ngừng kết nạp để củng cố tổ chức. Bài học nào phù hợp nhất cho việc xây dựng một tổ chức ngày nay?",
+    "options": [
+      "Giữ tổ chức thật ít người để dễ bề quản lý",
+      "Ưu tiên tăng nhanh số lượng, củng cố tính sau",
+      "Coi trọng chất lượng, không chạy theo số lượng",
+      "Ngừng tuyển người mới khi công việc khó khăn"
+    ],
+    "answer": 2,
+    "explain": "Kết nạp quá nhanh dẫn đến sai lầm về tiêu chuẩn đảng viên.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 84 (số trang của tệp PDF, không phải số trang in). Trích: “Đảng quyết định tạm ngừng phát triển Đảng để củng cố vì phát hiện ở nhiều nơi việc phát triển Đảng \"quá nóng\"” (GT, tr. PDF 84)"
+  },
+  {
+    "q": "Sau tháng 7-1954, vì sao Đảng không thể giao cùng một nhiệm vụ cách mạng cho cả hai miền?",
+    "options": [
+      "Hai miền có chế độ chính trị, xã hội khác nhau",
+      "Miền Bắc vẫn do quân đội Pháp kiểm soát lâu dài",
+      "Miền Nam đã hoàn thành cải cách ruộng đất trước",
+      "Hai miền có điều kiện khí hậu, đất đai khác nhau"
+    ],
+    "answer": 0,
+    "explain": "Hoàn cảnh mỗi miền khác nhau nên nhiệm vụ phải khác nhau.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 95 (số trang của tệp PDF, không phải số trang in). Trích: “Đặc điểm chưa có tiền lệ lịch sử là đất nước bị chia làm hai miền, có chế độ chính trị, xã hội khác nhau” (GT, tr. PDF 95)"
+  },
+  {
+    "q": "Nhiệm vụ ở miền Bắc và miền Nam sau năm 1954 có quan hệ với nhau như thế nào?",
+    "options": [
+      "Miền Nam đấu tranh xong thì miền Bắc mới khôi phục kinh tế",
+      "Miền Bắc vững mạnh là chỗ dựa cho miền Nam đấu tranh",
+      "Mỗi miền theo đuổi một mục tiêu riêng, tách rời nhau",
+      "Miền Bắc xây dựng xong thì miền Nam mới bắt đầu đấu tranh"
+    ],
+    "answer": 1,
+    "explain": "Hai nhiệm vụ làm đồng thời và cùng hướng tới thống nhất đất nước.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 96 (số trang của tệp PDF, không phải số trang in). Trích: “điều cốt lõi là phải ra sức củng cố miền Bắc, đồng thời giữ vững và đẩy mạnh cuộc đấu tranh của nhân dân miền Nam” (GT, tr. PDF 96)"
+  },
+  {
+    "q": "Vì sao sau chiến tranh, miền Bắc khôi phục nông nghiệp trước khi nghĩ đến phát triển lớn về công nghiệp?",
+    "options": [
+      "Nông sản là nguồn chính để đổi lấy vũ khí hiện đại",
+      "Các nước bạn chỉ đồng ý giúp về nông nghiệp",
+      "Đa số dân sống nhờ nông nghiệp và cần đủ ăn",
+      "Công nghiệp miền Bắc lúc đó đã phát triển đầy đủ"
+    ],
+    "answer": 2,
+    "explain": "Nhờ đó nạn đói bị đẩy lùi, xã hội ổn định hơn.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 97 (số trang của tệp PDF, không phải số trang in). Trích: “Nhận rõ kinh tế miền Bắc cơ bản là nông nghiệp, Đảng đã chỉ đạo lấy khôi phục và phát triển sản xuất nông nghiệp làm trọng tâm” (GT, tr. PDF 97)"
+  },
+  {
+    "q": "Với một gia đình nông dân nghèo ở miền Bắc, cải cách ruộng đất (hoàn thành căn bản tháng 7-1956) mang lại thay đổi trực tiếp nào?",
+    "options": [
+      "Được chuyển sang làm ở nhà máy",
+      "Được mua lại ruộng với giá thấp",
+      "Phải góp hết ruộng vào hợp tác xã",
+      "Được chia ruộng đất để cày cấy"
+    ],
+    "answer": 3,
+    "explain": "Hợp tác hóa là bước sau, bàn tại Hội nghị Trung ương 16 (4-1959).",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 97 (số trang của tệp PDF, không phải số trang in). Trích: “Hơn 9 triệu người trong hơn 2 triệu hộ nông dân lao động được chia hơn 810.000 ha ruộng đất.” (GT, tr. PDF 97)"
+  },
+  {
+    "q": "Trong cải cách ruộng đất, nhiều cán bộ tốt bị xử lý oan. Người quản lý ngày nay nên rút ra bài học nào?",
+    "options": [
+      "Xử lý thật nhanh để giữ nghiêm kỷ luật của tổ chức",
+      "Nắm chắc thực tế trước khi kết luận về con người",
+      "Tránh thay đổi lớn vì thay đổi nào cũng gây sai lầm",
+      "Dùng một khuôn mẫu chung cho mọi nơi để công bằng"
+    ],
+    "answer": 1,
+    "explain": "Sai lầm nằm ở cách làm xa rời thực tế, không phải ở việc cải cách.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 97 (số trang của tệp PDF, không phải số trang in). Trích: “Nguyên nhân chủ yếu dẫn đến sai lầm là chủ quan, giáo điều, không xuất phát từ tình hình thực tiễn” (GT, tr. PDF 97)"
+  },
+  {
+    "q": "Năm 1956, Đảng công khai nhận sai lầm trong cải cách ruộng đất, kỷ luật cả cán bộ cấp cao và tiến hành sửa sai. Điều này gợi ra bài học nào về quản trị quốc gia?",
+    "options": [
+      "Chỉ kỷ luật cấp dưới vì họ là người trực tiếp làm",
+      "Dám nhận trách nhiệm và sửa sai để giữ lòng tin",
+      "Đợi dư luận lắng xuống rồi mới giải quyết sai phạm",
+      "Xử lý nội bộ, không công khai để tránh dư luận xấu"
+    ],
+    "answer": 1,
+    "explain": "Ở đây có đủ ba việc: công khai, chịu trách nhiệm, khắc phục.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 98 (số trang của tệp PDF, không phải số trang in). Trích: “công khai tự phê bình trước nhân dân, thi hành kỷ luật đối với một số Ủy viên Bộ Chính trị và Ủy viên Trung ương Đảng” (GT, tr. PDF 98)"
+  },
+  {
+    "q": "Một hợp tác xã ép nông dân phải vào và không cho xã viên tham gia bàn bạc công việc chung. Hợp tác xã này vi phạm những nguyên tắc nào?",
+    "options": [
+      "Cùng có lợi và thủy lợi hóa",
+      "Tự nguyện và cùng có lợi",
+      "Cùng có lợi và quản lý dân chủ",
+      "Tự nguyện và quản lý dân chủ"
+    ],
+    "answer": 3,
+    "explain": "Ép vào là trái tự nguyện; không cho bàn bạc là trái dân chủ.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 98 (số trang của tệp PDF, không phải số trang in). Trích: “ba nguyên tắc cần được quán triệt trong suốt quá trình xây dựng hợp tác xã là: tự nguyện, cùng có lợi và quản lý dân chủ” (GT, tr. PDF 98)"
+  },
+  {
+    "q": "Theo chủ trương năm 1959, một chủ xưởng tư nhân ở Hà Nội sẽ được đối xử như thế nào?",
+    "options": [
+      "Được chuộc lại tài sản và sắp xếp công việc",
+      "Được giữ nguyên xưởng và tự do mở rộng thêm",
+      "Bị tịch thu tài sản và đưa ra khỏi Mặt trận",
+      "Bị buộc giao xưởng và chuyển về nông thôn"
+    ],
+    "answer": 0,
+    "explain": "Nhà nước cải tạo hòa bình: trả tiền chuộc tư liệu sản xuất, không tịch thu.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 98 (số trang của tệp PDF, không phải số trang in). Trích: “dùng chính sách chuộc lại, thông qua hình thức công tư hợp doanh, sắp xếp công việc cho người tư sản trong xí nghiệp” (GT, tr. PDF 98)"
+  },
+  {
+    "q": "Trước khi rút quân, đối phương kích động đồng bào di cư. Ta ban hành chính sách tôn giáo, chính sách với công chức cũ và cử cán bộ về giúp dân. Cách xử lý này có đặc điểm gì?",
+    "options": [
+      "Dùng sức mạnh quân sự để giữ dân ở lại miền Bắc",
+      "Dựa hẳn vào quốc tế, không tự đưa ra giải pháp",
+      "Kết hợp chính sách đúng với vận động nhân dân",
+      "Nhượng bộ để đối phương kéo dài thời hạn rút quân"
+    ],
+    "answer": 2,
+    "explain": "Ta ổn định tình hình bằng chính sách và thuyết phục.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 97 (số trang của tệp PDF, không phải số trang in). Trích: “huy động hàng vạn cán bộ, bộ đội đến giúp đỡ các địa phương, tuyên truyền, vận động quần chúng” (GT, tr. PDF 97)"
+  },
+  {
+    "q": "Từ tháng 7-1954, cách mạng miền Nam chuyển từ đấu tranh quân sự sang đấu tranh chính trị. Lựa chọn này dựa trên cơ sở nào?",
+    "options": [
+      "Quan điểm từ bỏ hẳn đấu tranh vũ trang về lâu dài",
+      "Việc nhân dân miền Nam không còn muốn đấu tranh",
+      "So sánh lực lượng và yêu cầu thi hành Hiệp định",
+      "Niềm tin rằng Mỹ sẽ sớm tự rời khỏi miền Nam"
+    ],
+    "answer": 2,
+    "explain": "Đây là cách làm phù hợp với hoàn cảnh lúc đó, không phải từ bỏ vũ trang mãi mãi.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 99 (số trang của tệp PDF, không phải số trang in). Trích: “Xuất phát từ tương quan lực lượng giữa ta và địch, từ tháng 7-1954, Đảng quyết định thay đổi phương thức đấu tranh quân sự sang đấu tranh chính trị, lãnh đạo quần chúng đấu tranh đòi đối phương phải thi hành Hiệp định” (GT, tr. PDF 99)"
+  },
+  {
+    "q": "Khi bị khủng bố, các đảng bộ miền Nam chuyển cán bộ đã lộ sang nơi khác hoặc cho tạm rút vào bí mật. Hai cách này có chung mục đích gì?",
+    "options": [
+      "Chuẩn bị tổng khởi nghĩa ngay trong năm 1954",
+      "Đưa toàn bộ cán bộ ra miền Bắc để huấn luyện",
+      "Giải tán tổ chức ở những nơi bị khủng bố nặng",
+      "Giữ lực lượng để tiếp tục lãnh đạo phong trào"
+    ],
+    "answer": 3,
+    "explain": "Lùi tạm thời để bảo toàn lực lượng, không phải ngừng đấu tranh.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 100 (số trang của tệp PDF, không phải số trang in). Trích: “chủ trương \"điều\" và \"lắng\" cán bộ để bám dân, bám đất lãnh đạo phong trào” (GT, tr. PDF 100)"
+  },
+  {
+    "q": "Chính quyền Ngô Đình Diệm dùng luật 10/59, tòa án quân sự và máy chém để dập tắt phong trào. Thực tế, chính sách này dẫn đến hệ quả nào?",
+    "options": [
+      "Mâu thuẫn gay gắt hơn, khởi nghĩa bùng nổ",
+      "Mỹ cắt viện trợ, chính quyền Diệm sụp đổ ngay",
+      "Miền Nam ổn định, chính quyền được ủng hộ",
+      "Phong trào tan rã, nhân dân thôi đấu tranh"
+    ],
+    "answer": 0,
+    "explain": "Đàn áp càng mạnh, nhân dân càng không còn con đường nào khác.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 101 (số trang của tệp PDF, không phải số trang in). Trích: “tay sai với nhân dân miền Nam Việt Nam thêm gay gắt, làm cho tình thế cách mạng chín muồi, dẫn đến bùng nổ các cuộc khởi nghĩa của quần chúng” (GT, tr. PDF 101)"
+  },
+  {
+    "q": "So với chủ trương những năm 1954 – 1958, điểm mới quan trọng của Nghị quyết 15 (1-1959) là gì?",
+    "options": [
+      "Dùng cả lực lượng chính trị và vũ trang",
+      "Chỉ dùng vũ trang, bỏ đấu tranh chính trị",
+      "Chỉ đòi hiệp thương để tổng tuyển cử",
+      "Đưa ngay quân chủ lực vào tổng tiến công"
+    ],
+    "answer": 0,
+    "explain": "Nghị quyết thêm đấu tranh vũ trang chứ không bỏ đấu tranh chính trị.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 101 (số trang của tệp PDF, không phải số trang in). Trích: “sử dụng bạo lực cách mạng với hai lực lượng chính trị và vũ trang, kết hợp đấu tranh chính trị với đấu tranh quân sự” (GT, tr. PDF 101)"
+  },
+  {
+    "q": "Việc mở đường 559 ngay sau Nghị quyết 15 cho thấy điều gì về vai trò của miền Bắc?",
+    "options": [
+      "Miền Bắc chuyển trọng tâm sang phát triển giao thông",
+      "Miền Bắc chuẩn bị nhận hàng hóa từ miền Nam",
+      "Miền Bắc mở rộng buôn bán với các nước láng giềng",
+      "Miền Bắc trực tiếp chi viện cho miền Nam"
+    ],
+    "answer": 3,
+    "explain": "Con đường là minh chứng cụ thể cho vai trò hậu phương.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 101 (số trang của tệp PDF, không phải số trang in). Trích: “miền Bắc đã mở đường chi viện cách mạng miền Nam” (GT, tr. PDF 101)"
+  },
+  {
+    "q": "Đến cuối năm 1960, nhân dân lập chính quyền tự quản ở 1.383 trong số 2.627 xã. Con số này cho thấy điều gì?",
+    "options": [
+      "Phong trào Đồng khởi chỉ lan rộng trong tỉnh Bến Tre",
+      "Địch mất quyền kiểm soát ở nhiều vùng nông thôn",
+      "Miền Nam đã được giải phóng hoàn toàn khỏi địch",
+      "Địch mất quyền kiểm soát ở tất cả các đô thị lớn"
+    ],
+    "answer": 1,
+    "explain": "Hơn một nửa số xã, nhưng chưa phải toàn miền Nam.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 101 (số trang của tệp PDF, không phải số trang in). Trích: “phong trào Đồng khởi đã làm tan rã cơ cấu chính quyền cơ sở địch ở nhiều vùng nông thôn, có 1.383 xã/2.627 xã nhân dân lập chính quyền tự quản” (GT, tr. PDF 101)"
+  },
+  {
+    "q": "Sau Đồng khởi, vì sao cần thành lập Mặt trận Dân tộc giải phóng miền Nam Việt Nam?",
+    "options": [
+      "Để lập chính phủ chung với Ngô Đình Diệm",
+      "Để thay thế vai trò lãnh đạo của Đảng ở miền Nam",
+      "Để tổ chức riêng lực lượng công nhân đô thị",
+      "Để tập hợp rộng rãi các tầng lớp nhân dân"
+    ],
+    "answer": 3,
+    "explain": "Phong trào lớn mạnh cần một tổ chức đoàn kết rộng rãi.",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 101 (số trang của tệp PDF, không phải số trang in). Trích: “cách mạng miền Nam đã có một tổ chức chính trị để tập hợp rộng rãi quần chúng, nhân dân đoàn kết đấu tranh” (GT, tr. PDF 101)"
+  },
+  {
+    "q": "Chuỗi nào thể hiện đúng quan hệ “cái trước thúc đẩy cái sau” của cách mạng miền Nam?",
+    "options": [
+      "Nghị quyết 15 → Đồng khởi → Mặt trận Dân tộc giải phóng",
+      "Mặt trận Dân tộc giải phóng → Nghị quyết 15 → Đồng khởi",
+      "Nghị quyết 15 → Mặt trận Dân tộc giải phóng → Đồng khởi",
+      "Đồng khởi → Nghị quyết 15 → Mặt trận Dân tộc giải phóng"
+    ],
+    "answer": 0,
+    "explain": "Nghị quyết 15 (1-1959) mở đường cho Đồng khởi (1-1960), rồi Mặt trận ra đời (12-1960).",
+    "cite": "Giáo trình Lịch sử Đảng Cộng sản Việt Nam (GT), tr. PDF 101 (số trang của tệp PDF, không phải số trang in). Trích: “Từ thắng lợi của phong trào Đồng khởi, ngày 20-12-1960, tại xã Tân Lập (Tây Ninh), Mặt trận Dân tộc giải phóng miền Nam Việt Nam được thành lập” (GT, tr. PDF 101)"
   }
 ]
