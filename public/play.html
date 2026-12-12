@@ -282,7 +282,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
 <script>
 const $ = s => document.querySelector(s);
 const GAME_MS = 180000;
-const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry', double: 'happy', bonus: 'love', attack: 'cool' };
+const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry', half: 'cry', double: 'happy', bonus: 'love', attack: 'cool' };
 const show = v => ['join', 'wait', 'game', 'end'].forEach(x => $('#' + x).classList.toggle('on', x === v));
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function emote(name) { const i = el('img', 'emote'); i.src = `assets/emotes/${name}.png`; i.alt = ''; return i; }
@@ -392,8 +392,9 @@ function answer(i) {
 }
 
 // --- rương kho báu: 3 rương, món đồ đã được server xáo sẵn ---
-const ITEM = { steal: 'Lấy 10% điểm', swap: 'Hoán đổi điểm', shield: 'Khiên bảo vệ', lose: 'Rương xui: mất 10% điểm', double: 'Nhân đôi điểm!', bonus: 'Cộng thêm 10% điểm!', attack: 'Trừ 10% điểm đối thủ!' };
-const itemImage = kind => `assets/items/${kind}.${['double', 'bonus', 'attack'].includes(kind) ? 'svg' : 'webp'}`;
+const ITEM = { steal: 'Lấy 10% điểm', swap: 'Hoán đổi điểm', shield: 'Khiên bảo vệ', lose: 'Rương xui: mất 10% điểm', half: 'Rương xui: mất một nửa điểm!', double: 'Nhân đôi điểm!', bonus: 'Cộng thêm 10% điểm!', attack: 'Trừ 10% điểm đối thủ!' };
+// Dùng hình rương sẵn có cho tới khi ảnh mẫu mất 50% được duyệt.
+const itemImage = kind => kind === 'half' ? 'assets/chests/1.webp' : `assets/items/${kind}.${['double', 'bonus', 'attack'].includes(kind) ? 'svg' : 'webp'}`;
 const chestBtns = [...document.querySelectorAll('.chests button')];
 let chestT, chestIv;
 chestBtns.forEach((b, i) => b.onclick = () => pickChest(i));
@@ -414,7 +415,7 @@ function countdown(n, text, onEnd) {
   chestIv = setInterval(() => { if (--n > 0) $('#chestHint').textContent = text(n); else { clearInterval(chestIv); onEnd(); } }, 1000);
 }
 function closeChest() { clearInterval(chestIv); clearTimeout(chestT); $('#chest').classList.remove('on'); }
-function showReveal(kind, text, title = ITEM[kind], bad = kind === 'lose') {
+function showReveal(kind, text, title = ITEM[kind], bad = ['lose', 'half'].includes(kind)) {
   $('.chests').hidden = true; $('.swaplist').hidden = true;
   $('#chestHint').textContent = bad ? 'Ôi không!' : 'Bạn nhận được';
   const r = $('.reveal');
@@ -581,7 +582,7 @@ function boardFx(f) {
   if (f.kind === 'steal') { rowFx(f.actor, 'gain', 'steal', `+${f.amt}`, 'up'); rowFx(f.victim, 'loss', 'steal', `-${f.amt}`, 'down'); }
   if (f.kind === 'swap') { rowFx(f.actor, 'swapping', 'swap', '', 'mid'); rowFx(f.victim, 'swapping', 'swap', '', 'mid'); }
   if (f.kind === 'blocked') { rowFx(f.actor, 'blocked', f.item || 'swap', '✗', 'down'); rowFx(f.victim, 'gain', 'shield', '', 'mid'); }
-  if (f.kind === 'lose') rowFx(f.actor, 'loss', 'lose', `-${f.amt}`, 'down');
+  if (f.kind === 'lose' || f.kind === 'half') rowFx(f.actor, 'loss', f.kind, `-${f.amt}`, 'down');
 }
 setInterval(() => {
   const ms = Math.max(0, endAt - performance.now()), s = Math.ceil(ms / 1000);
@@ -590,7 +591,7 @@ setInterval(() => {
 }, 250);
 
 socket.on('feed', f => {
-  const hurt = st && (f.kind === 'lose' ? f.actor === st.name : f.victim === st.name && f.kind !== 'blocked'), d = $('#feed');
+  const hurt = st && (['lose', 'half'].includes(f.kind) ? f.actor === st.name : f.victim === st.name && f.kind !== 'blocked'), d = $('#feed');
   if (hurt) Sound.sfx('hurt');
   else if (st && f.kind === 'blocked' && f.victim === st.name) Sound.sfx('shield'); // Khiên của mình vừa chặn được
   d.classList.toggle('hurt', hurt);

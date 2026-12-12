@@ -15,7 +15,7 @@ const once = (socket, event, accept = () => true) => new Promise((resolve, rejec
   socket.on(event, receive);
 });
 
-test('real sockets: rewards, target validation, pending reconnect and single-use attack', { timeout: 40000 }, async t => {
+test('real sockets: rewards, half penalty, target validation, pending reconnect and single-use attack', { timeout: 40000 }, async t => {
   const probe = net.createServer();
   await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
   const port = probe.address().port;
@@ -97,7 +97,14 @@ test('real sockets: rewards, target validation, pending reconnect and single-use
   assert.equal(result.event.kind, 'attack');
   assert.equal(result.event.amt, Math.round(victimScore * .1));
   assert.equal(result.score, before); // Điểm trừ không chuyển cho người tấn công.
+  q = result.next;
   await updated;
   assert.equal((await request(actor, 'attack', 'Victim')).err, 'early');
   assert.equal((await request(actor, 'chest', 2)).err, 'closed');
+  before = await nextChest();
+  result = await request(actor, 'chest', 0);
+  assert.equal(result.event.kind, 'half');
+  assert.equal(result.event.amt, Math.round(before * .5));
+  assert.equal(result.score, before - Math.round(before * .5));
+  assert.ok(result.next.text);
 });

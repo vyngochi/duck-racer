@@ -1,4 +1,5 @@
-// Chỉ dùng trong test: cố định 3 ô rương để kiểm tra đủ luồng mà không chờ may rủi.
-require('../../chests').chestChoices = () => ['double', 'bonus', 'attack'];
+// Chỉ dùng trong test: cố định rương để thử đủ luồng mà không chờ may rủi.
+let draws = 0;
+require('../../chests').chestChoices = () => [++draws === 4 ? 'half' : 'double', 'bonus', 'attack'];
 Math.random = () => 0;
 require('../../server');

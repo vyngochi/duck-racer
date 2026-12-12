@@ -1080,7 +1080,7 @@
         </div>
         <div class="powers">
           <div class="power" style="--c:#d98e00;--bg:#fff1c2"><span class="em"><img src="assets/chests/1.webp" alt=""></span>
-            <div><b>Rương kho báu</b><span>Chọn 1 trong 3 rương, cẩn thận rương xui -10% điểm</span></div>
+            <div><b>Rương kho báu</b><span>Chọn 1 trong 3 rương, rương xui mất 10% hoặc 50% điểm</span></div>
           </div>
           <div class="power" style="--c:#e0477b;--bg:#ffe3ec"><span class="em"><img src="assets/items/steal.webp" alt=""></span>
             <div><b>Lấy điểm</b><span>Lấy 10% điểm của vịt trên</span></div>
@@ -1200,7 +1200,7 @@
   <script>
     const $ = s => document.querySelector(s);
     const AWARD_COLOR = { lightning: 'gold', target: 'pink', detective: 'purple', fire: 'fire' };
-    const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry', double: 'happy', bonus: 'love', attack: 'cool' };
+    const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry', half: 'cry', double: 'happy', bonus: 'love', attack: 'cool' };
     const STAGES = ['Chặng 1 · Miền Bắc', 'Chặng 2 · Miền Trung', 'Chặng 3 · Miền Nam'];
     const FINISH_MS = 5000; // vạch đích chỉ hiện ở 5 giây cuối (2:55 với game 3 phút)
     const fmt = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };

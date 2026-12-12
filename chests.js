@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 
 const REWARDS = ["steal", "swap", "shield", "double", "bonus", "attack"];
+const PENALTIES = ["lose", "half"];
 const ranked = (room) => [...room.players.values()].sort(
   (a, b) => b.score - a.score || a.scoredAt - b.scoredAt,
 );
@@ -13,7 +14,7 @@ const shuffle = (items) => {
   return result;
 };
 // Giữ 1 rương xui và 2 loại tốt khác nhau, chọn từ toàn bộ 6 loại tốt.
-const chestChoices = () => shuffle(["lose", ...shuffle(REWARDS).slice(0, 2)]);
+const chestChoices = () => shuffle([PENALTIES[crypto.randomInt(PENALTIES.length)], ...shuffle(REWARDS).slice(0, 2)]);
 const targets = (room, p, kind) => {
   const list = ranked(room);
   return ["swap", "steal"].includes(kind) ? list.slice(0, list.indexOf(p)) : list.filter(v => v !== p);
@@ -34,10 +35,11 @@ function runEvent(room, p, kind, target) {
       ? `${p.name} nhân đôi điểm, nhận thêm ${amt} điểm!`
       : `${p.name} nhận thêm 10% điểm (+${amt})!` };
   }
-  if (kind === "lose") {
-    const amt = Math.round(p.score * 0.1);
+  if (PENALTIES.includes(kind)) {
+    const percent = kind === "half" ? 50 : 10;
+    const amt = Math.round(p.score * percent / 100);
     p.score -= amt;
-    return { kind, amt, actor: p.name, text: `${p.name} mở trúng rương xui, mất ${amt} điểm!` };
+    return { kind, amt, actor: p.name, text: `${p.name} mở trúng rương xui, mất ${percent}% điểm (-${amt})!` };
   }
   const available = targets(room, p, kind);
   if (kind === "shield" || !available.length) {
@@ -66,4 +68,4 @@ function runEvent(room, p, kind, target) {
   return { kind, actor: p.name, victim: v.name, text: `${p.name} hoán đổi điểm với ${v.name}!` };
 }
 
-module.exports = { REWARDS, ranked, chestChoices, targets, targetList, runEvent };
+module.exports = { REWARDS, PENALTIES, ranked, chestChoices, targets, targetList, runEvent };

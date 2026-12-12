@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { REWARDS, chestChoices, targetList, runEvent } = require('../chests');
+const { REWARDS, PENALTIES, chestChoices, targetList, runEvent } = require('../chests');
 const player = (name, score) => ({ name, score, scoredAt: 0, skin: 1, stolen: 0 });
 const room = (...players) => ({ players: new Map(players.map(p => [p.name, p])) });
 
@@ -66,14 +66,32 @@ test('attack without opponents grants a shield; leader still receives score rewa
   assert.equal(runEvent(room(p), p, 'double').kind, 'double');
   assert.equal(p.score, 200);
 });
-test('each chest draw contains exactly one lose and two distinct rewards from all six', () => {
-  const seen = new Set();
+test('half removes rounded 50% of current score, bypasses and preserves shield', () => {
+  for (const [initial, expected] of [[1000, 500], [125, 62], [124, 62], [1, 0], [0, 0]]) {
+    for (const shield of [false, true]) {
+      const p = player('A', initial), opponent = player('B', 2000);
+      p.shield = shield;
+      const event = runEvent(room(p, opponent), p, 'half');
+      assert.equal(p.score, expected);
+      assert.equal(event.amt, initial - expected);
+      assert.equal(event.kind, 'half');
+      assert.match(event.text, /50%/);
+      assert.equal(p.shield, shield);
+      assert.equal(opponent.score, 2000);
+    }
+  }
+});
+test('each chest draw contains one of two penalties and two distinct rewards from all six', () => {
+  const seen = new Set(), penalties = new Set();
   for (let i = 0; i < 300; i++) {
     const choices = chestChoices();
     assert.equal(choices.length, 3);
     assert.equal(new Set(choices).size, 3);
-    assert.equal(choices.filter(v => v === 'lose').length, 1);
-    choices.filter(v => v !== 'lose').forEach(v => { assert.ok(REWARDS.includes(v)); seen.add(v); });
+    const bad = choices.filter(v => PENALTIES.includes(v));
+    assert.equal(bad.length, 1);
+    penalties.add(bad[0]);
+    choices.filter(v => !PENALTIES.includes(v)).forEach(v => { assert.ok(REWARDS.includes(v)); seen.add(v); });
   }
   assert.deepEqual([...seen].sort(), [...REWARDS].sort());
+  assert.deepEqual([...penalties].sort(), [...PENALTIES].sort());
 });

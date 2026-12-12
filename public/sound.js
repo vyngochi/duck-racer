@@ -71,6 +71,7 @@ const Sound = (() => {
   };
   SFX.streak5 = SFX.streak;
   SFX.lose = SFX.hurt;
+  SFX.half = SFX.hurt;
   SFX.bonus = SFX.correct;
   SFX.attack = SFX.steal;
 

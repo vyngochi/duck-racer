@@ -45,7 +45,7 @@ function spawn(code, name) {
         s.emit('answer', 0, r => { if (!['early', 'closed'].includes(r.err)) leak('trả lời được khi đang mở rương'); });
         s.emit('chest', Math.floor(Math.random() * 3), r => {
           if (r.err) return; // hết giờ
-          if (!['steal', 'swap', 'shield', 'lose', 'double', 'bonus', 'attack'].includes(r.item)) leak('món lạ: ' + r.item);
+          if (!['steal', 'swap', 'shield', 'lose', 'half', 'double', 'bonus', 'attack'].includes(r.item)) leak('món lạ: ' + r.item);
           rewards.add(r.item);
           if (!r.pick) { if (!r.event) leak('rương không có sự kiện'); return play(r.next); }
           const isSwap = r.item === 'swap';
