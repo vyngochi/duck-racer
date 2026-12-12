@@ -6,7 +6,8 @@ const QUESTIONS = require('./questions.json');
 const URL = 'http://localhost:' + (process.env.PORT || 3000), N = +process.argv[2] || 30;
 
 const leaks = [], leak = why => leaks.push(why);
-let chests = 0, swapPicks = 0, swapHits = 0, swapBlocked = 0, feeds = 0, ends = 0, hostEnd, lateErr, earlyAcks = 0, wrongMapping = 0, answers = 0;
+let chests = 0, swapPicks = 0, swapHits = 0, swapBlocked = 0, attackHits = 0, feeds = 0, ends = 0, hostEnd, lateErr, earlyAcks = 0, wrongMapping = 0, answers = 0;
+const rewards = new Set();
 const host = io(URL);
 
 host.on('feed', () => feeds++);
@@ -44,20 +45,21 @@ function spawn(code, name) {
         s.emit('answer', 0, r => { if (!['early', 'closed'].includes(r.err)) leak('trả lời được khi đang mở rương'); });
         s.emit('chest', Math.floor(Math.random() * 3), r => {
           if (r.err) return; // hết giờ
-          if (!['steal', 'swap', 'shield', 'lose'].includes(r.item)) leak('món lạ: ' + r.item);
+          if (!['steal', 'swap', 'shield', 'lose', 'double', 'bonus', 'attack'].includes(r.item)) leak('món lạ: ' + r.item);
+          rewards.add(r.item);
           if (!r.pick) { if (!r.event) leak('rương không có sự kiện'); return play(r.next); }
-          // trúng Hoán đổi: chọn 1 người trong danh sách (đều phải xếp trên mình)
-          swapPicks++;
-          if (!r.pick.length || r.pick.some((p, i) => p.rank !== i + 1)) leak('danh sách hoán đổi sai thứ hạng');
+          const isSwap = r.item === 'swap';
+          if (isSwap) swapPicks++;
+          if (!r.pick.length || r.pick.some((p, i) => p.name === name || (isSwap && p.rank !== i + 1))) leak('danh sách đối thủ sai');
           s.emit('answer', 0, a => { if (!['early', 'closed'].includes(a.err)) leak('trả lời được khi đang chọn người'); }); // đang chọn người thì chưa được trả lời
           // chưa test được khiên chặn thì cố tình nhắm người có Khiên; test được rồi thì tránh họ để hoán đổi thành công
-          const want = r.pick.filter(p => !!p.shield === !swapBlocked), from = want.length ? want : r.pick;
+          const want = r.pick.filter(p => !!p.shield === (isSwap && !swapBlocked)), from = want.length ? want : r.pick;
           const target = from[Math.floor(Math.random() * from.length)];
-          s.emit('swap', target.name, w => {
+          s.emit(r.item, target.name, w => {
             if (w.err) return;
-            if (!w.event || !['swap', 'blocked', 'shield'].includes(w.event.kind)) leak('hoán đổi không ra sự kiện hợp lệ');
-            else if (w.event.kind === 'blocked') { if (w.event.item !== 'swap') leak('khiên chặn sai món'); swapBlocked++; }
-            else if (w.event.victim === target.name) swapHits++;
+            if (!w.event || ![r.item, 'blocked', 'shield'].includes(w.event.kind)) leak('chọn đối thủ không ra sự kiện hợp lệ');
+            else if (w.event.kind === 'blocked') { if (w.event.item !== r.item) leak('khiên chặn sai món'); if (isSwap) swapBlocked++; }
+            else if (w.event.victim === target.name) { if (isSwap) swapHits++; else attackHits++; }
             play(w.next);
           });
         });
@@ -87,7 +89,7 @@ function finish() {
     assert.ok(swapBlocked > 0, 'phải có ít nhất một lần hoán đổi trúng Khiên');
     assert.ok(hostEnd.awards.length >= 2 && hostEnd.awards.every(a => a.player && a.value), 'phải có giải thưởng');
     assert.ok(hostEnd.top3.every(p => p.skin >= 1 && p.skin <= 40), 'top3 phải kèm nhân vật');
-    console.log(`OK: ${answers} câu trả lời, ${chests} rương, ${swapPicks} lần chọn người hoán đổi (${swapHits} trúng người chọn, ${swapBlocked} trúng Khiên), ${feeds} sự kiện, top3 =`, hostEnd.top3.map(p => `${p.name}:${p.score}`).join(', '));
+    console.log(`OK: ${answers} câu trả lời, ${chests} rương, ${swapPicks} lần chọn người hoán đổi (${swapHits} trúng người chọn, ${swapBlocked} trúng Khiên), ${attackHits} tấn công, các loại rương: ${[...rewards].join(', ')}, ${feeds} sự kiện, top3 =`, hostEnd.top3.map(p => `${p.name}:${p.score}`).join(', '));
     process.exit(0);
   }, 300);
 }

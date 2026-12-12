@@ -1089,7 +1089,16 @@
             <div><b>Hoán đổi</b><span>Đổi điểm với vịt phía trên</span></div>
           </div>
           <div class="power" style="--c:#2f9e6a;--bg:#dcf6e8"><span class="em"><img src="assets/items/shield.webp" alt=""></span>
-            <div><b>Khiên</b><span>Chặn một lần bị cướp hoặc hoán đổi</span></div>
+            <div><b>Khiên</b><span>Chặn một lần bị cướp, hoán đổi hoặc trừ điểm</span></div>
+          </div>
+          <div class="power" style="--c:#bd7800;--bg:#fff1c2"><span class="em"><img src="assets/items/double.svg" alt=""></span>
+            <div><b>Nhân đôi</b><span>X2 toàn bộ số điểm hiện tại</span></div>
+          </div>
+          <div class="power" style="--c:#2f9e6a;--bg:#dcf6e8"><span class="em"><img src="assets/items/bonus.svg" alt=""></span>
+            <div><b>Thêm 10%</b><span>Cộng thêm 10% số điểm hiện tại</span></div>
+          </div>
+          <div class="power" style="--c:#e0477b;--bg:#ffe3ec"><span class="em"><img src="assets/items/attack.svg" alt=""></span>
+            <div><b>Trừ điểm đối thủ</b><span>Chọn 1 đối thủ mất 10% điểm; Khiên có thể chặn</span></div>
           </div>
         </div>
       </div>
@@ -1191,7 +1200,7 @@
   <script>
     const $ = s => document.querySelector(s);
     const AWARD_COLOR = { lightning: 'gold', target: 'pink', detective: 'purple', fire: 'fire' };
-    const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry' };
+    const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry', double: 'happy', bonus: 'love', attack: 'cool' };
     const STAGES = ['Chặng 1 · Miền Bắc', 'Chặng 2 · Miền Trung', 'Chặng 3 · Miền Nam'];
     const FINISH_MS = 5000; // vạch đích chỉ hiện ở 5 giây cuối (2:55 với game 3 phút)
     const fmt = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };

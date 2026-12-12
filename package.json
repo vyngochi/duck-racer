@@ -6,6 +6,7 @@
     "start": "node server.js",
     "tunnel": "node --env-file=.env server.js",
     "test": "node bots.js",
+    "test:chests": "node --test test/*.test.js",
     "import": "node import-csv.js"
   },
   "dependencies": {

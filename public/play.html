@@ -282,7 +282,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
 <script>
 const $ = s => document.querySelector(s);
 const GAME_MS = 180000;
-const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry' };
+const EMOTE = { steal: 'cool', swap: 'surprised', shield: 'love', blocked: 'dizzy', streak: 'happy', lose: 'cry', double: 'happy', bonus: 'love', attack: 'cool' };
 const show = v => ['join', 'wait', 'game', 'end'].forEach(x => $('#' + x).classList.toggle('on', x === v));
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function emote(name) { const i = el('img', 'emote'); i.src = `assets/emotes/${name}.png`; i.alt = ''; return i; }
@@ -337,7 +337,7 @@ function doJoin() {
     st.skin = res.skin;
     setMine(res.skin);
     if (res.state === 'lobby') show('wait');
-    else if (res.state === 'playing') { show('game'); endAt = performance.now() + res.left; if (res.chest) openChest(); else if (res.swapPick) openSwapPick(res.swapPick); else present(res.q); }
+    else if (res.state === 'playing') { show('game'); endAt = performance.now() + res.left; if (res.chest) openChest(); else if (res.targetPick) openTargetPick(res.targetPick.list, res.targetPick.item); else present(res.q); }
     else showEnd(res.result);
   });
 }
@@ -392,7 +392,8 @@ function answer(i) {
 }
 
 // --- rương kho báu: 3 rương, món đồ đã được server xáo sẵn ---
-const ITEM = { steal: 'Lấy 10% điểm', swap: 'Hoán đổi điểm', shield: 'Khiên bảo vệ', lose: 'Rương xui: mất 10% điểm' };
+const ITEM = { steal: 'Lấy 10% điểm', swap: 'Hoán đổi điểm', shield: 'Khiên bảo vệ', lose: 'Rương xui: mất 10% điểm', double: 'Nhân đôi điểm!', bonus: 'Cộng thêm 10% điểm!', attack: 'Trừ 10% điểm đối thủ!' };
+const itemImage = kind => `assets/items/${kind}.${['double', 'bonus', 'attack'].includes(kind) ? 'svg' : 'webp'}`;
 const chestBtns = [...document.querySelectorAll('.chests button')];
 let chestT, chestIv;
 chestBtns.forEach((b, i) => b.onclick = () => pickChest(i));
@@ -417,7 +418,7 @@ function showReveal(kind, text, title = ITEM[kind], bad = kind === 'lose') {
   $('.chests').hidden = true; $('.swaplist').hidden = true;
   $('#chestHint').textContent = bad ? 'Ôi không!' : 'Bạn nhận được';
   const r = $('.reveal');
-  r.querySelector('img').src = `assets/items/${kind}.webp`;
+  r.querySelector('img').src = itemImage(kind);
   r.querySelector('b').textContent = title;
   r.querySelector('span').textContent = text;
   r.classList.toggle('bad', bad);
@@ -427,7 +428,7 @@ function showReveal(kind, text, title = ITEM[kind], bad = kind === 'lose') {
 // kết quả cuối: hiện món + câu chữ, rồi đóng trước khi câu kế tiếp hiện
 function finishItem(res, item, wait) {
   const e = res.event, blocked = e.kind === 'blocked';
-  const text = blocked ? `${e.victim} đang có Khiên bảo vệ nên bạn không ${item === 'swap' ? 'đổi' : 'lấy'} được điểm!` : e.text;
+  const text = blocked ? `${e.victim} đang có Khiên bảo vệ nên bạn không ${item === 'swap' ? 'đổi' : item === 'attack' ? 'trừ' : 'lấy'} được điểm!` : e.text;
   $('#score').textContent = res.score;
   $('#evt').textContent = text;
   present(res.next);
@@ -448,46 +449,49 @@ function pickChest(i) {
     if (res.err) { closeChest(); return; } // hết giờ: màn 'end' sẽ hiện ngay sau
     const wait = Math.max(0, 500 - (performance.now() - t0));
     if (!res.pick) return finishItem(res, res.item, wait);
-    // trúng Hoán đổi: khoe món 1 nhịp rồi cho chọn người
+    // Khoe món 1 nhịp rồi cho chọn đối thủ.
     chestT = setTimeout(() => {
-      showReveal('swap', 'Chọn người bạn muốn đổi điểm');
-      Sound.sfx('swap');
-      chestT = setTimeout(() => openSwapPick(res.pick), 1100);
+      showReveal(res.item, res.item === 'attack' ? 'Chọn đối thủ bị trừ 10% điểm' : 'Chọn người bạn muốn đổi điểm');
+      Sound.sfx(res.item);
+      chestT = setTimeout(() => openTargetPick(res.pick, res.item), 1100);
     }, wait);
   });
 }
-// danh sách người đang xếp trên mình (hạng 1 ở trên cùng); người có Khiên sẽ chặn được
-function openSwapPick(list) {
+// Hoán đổi: người xếp trên; tấn công: mọi đối thủ. Khiên chặn cả hai.
+function openTargetPick(list, item) {
   $('#chest').classList.add('on');
-  $('#chestTitle').textContent = 'Hoán đổi điểm!';
+  $('#chestTitle').textContent = ITEM[item];
   $('.chests').hidden = true; $('.reveal').classList.remove('on');
   const box = $('.swaplist');
   box.classList.remove('busy');
   box.replaceChildren(...list.map(p => {
     const b = el('button', 'srow' + (p.shield ? ' shielded shield-on' : ''));
-    b.setAttribute('aria-label', `Đổi điểm với ${p.name}, hạng ${p.rank}, ${p.score} điểm${p.shield ? ', đang có Khiên' : ''}`);
+    b.setAttribute('aria-label', `${item === 'attack' ? 'Trừ 10% điểm của' : 'Đổi điểm với'} ${p.name}, hạng ${p.rank}, ${p.score} điểm${p.shield ? ', đang có Khiên' : ''}`);
     b.append(el('span', 'rk', p.rank), duckEl(p.skin), el('span', 'nm', p.name));
     if (p.shield) { const sh = el('img', 'sh'); sh.src = 'assets/items/shield.webp'; sh.alt = ''; b.append(sh); }
     b.append(el('span', 'sc', p.score));
-    b.onclick = () => pickSwap(p.name, b);
+    b.onclick = () => pickTarget(p.name, b, item);
     return b;
   }));
   box.hidden = false;
-  box.scrollTop = box.scrollHeight; // người ngay trên mình nằm cuối danh sách
+  box.scrollTop = item === 'swap' ? box.scrollHeight : 0;
   const warn = list.some(p => p.shield) ? ' · người có Khiên sẽ chặn bạn' : '';
-  countdown(10, n => `Chạm vào 1 người để đổi điểm${warn} · tự chọn sau ${n}s`, () => pickSwap(list[list.length - 1].name, box.lastChild));
+  if (!list.length) { pickTarget(null, null, item); return; }
+  const fallback = item === 'swap' ? list.length - 1 : 0;
+  countdown(10, n => `Chọn 1 người để ${item === 'attack' ? 'trừ 10% điểm' : 'đổi điểm'}${warn} · tự chọn sau ${n}s`, () => pickTarget(list[fallback].name, box.children[fallback], item));
 }
-function pickSwap(name, btn) {
+function pickTarget(name, btn, item) {
   const box = $('.swaplist');
   if (box.classList.contains('busy')) return;
   box.classList.add('busy');
   clearInterval(chestIv);
-  btn.classList.add('chosen');
-  $('#chestHint').textContent = `Đang đổi điểm với ${name}…`;
-  socket.emit('swap', name, res => {
+  btn?.classList.add('chosen');
+  $('#chestHint').textContent = name ? (item === 'attack' ? `Đang trừ điểm ${name}…` : `Đang đổi điểm với ${name}…`) : 'Không còn đối thủ phù hợp, nhận Khiên…';
+  socket.emit(item, name, res => {
     box.classList.remove('busy');
+    if (res.err === 'target') { openTargetPick(res.pick, item); return; }
     if (res.err) { closeChest(); return; }
-    finishItem(res, 'swap', 350);
+    finishItem(res, item, 350);
   });
 }
 socket.on('start', ({ q }) => {
@@ -565,13 +569,15 @@ function rowFx(name, cls, item, text, tone) {
   if (!R) return;
   retrigger(R.root, cls, 1200);
   const fx = el('span', 'fx ' + tone), img = el('img');
-  img.src = `assets/items/${item}.webp`; img.alt = '';
+  img.src = itemImage(item); img.alt = '';
   fx.append(img);
   if (text) fx.append(text);
   R.root.append(fx);
   setTimeout(() => fx.remove(), 1400);
 }
 function boardFx(f) {
+  if (f.kind === 'double' || f.kind === 'bonus') rowFx(f.actor, 'gain', f.kind, `+${f.amt}`, 'up');
+  if (f.kind === 'attack') rowFx(f.victim, 'loss', 'attack', `-${f.amt}`, 'down');
   if (f.kind === 'steal') { rowFx(f.actor, 'gain', 'steal', `+${f.amt}`, 'up'); rowFx(f.victim, 'loss', 'steal', `-${f.amt}`, 'down'); }
   if (f.kind === 'swap') { rowFx(f.actor, 'swapping', 'swap', '', 'mid'); rowFx(f.victim, 'swapping', 'swap', '', 'mid'); }
   if (f.kind === 'blocked') { rowFx(f.actor, 'blocked', f.item || 'swap', '✗', 'down'); rowFx(f.victim, 'gain', 'shield', '', 'mid'); }

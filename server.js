@@ -6,6 +6,7 @@ const express = require("express"),
   { Server } = require("socket.io"),
   QR = require("qrcode");
 const { cleanSkin } = require("./public/ducks.js");
+const { ranked, chestChoices, targets, targetList, runEvent } = require("./chests");
 
 const QUESTIONS = require("./questions.json");
 const PORT = +process.env.PORT || 3000;
@@ -41,10 +42,6 @@ const shuffle = (a) => {
   }
   return a;
 };
-const ranked = (room) =>
-  [...room.players.values()].sort(
-    (a, b) => b.score - a.score || a.scoredAt - b.scoredAt,
-  );
 const pub = (p) => ({
   n: p.n,
   name: p.name,
@@ -86,85 +83,6 @@ function nextQ(p, delay) {
   p.view = { text: q.q, options: order.map((i) => q.options[i]) };
   return { ...p.view, delay };
 }
-
-// kind lấy từ rương người chơi chọn: 'steal' | 'swap' | 'shield' | 'lose'; target: người được chọn để hoán đổi (đã kiểm tra đứng trên p)
-function runEvent(room, p, kind, target) {
-  const list = ranked(room),
-    above = list.slice(0, list.indexOf(p)).slice(-3); // tối đa 3 người ngay trên
-  if (kind === "lose") {
-    // rương xui: mất 10% điểm hiện tại, Khiên không chặn
-    const amt = Math.round(p.score * 0.1);
-    p.score -= amt;
-    return {
-      kind,
-      amt,
-      actor: p.name,
-      text: `${p.name} mở trúng rương xui, mất ${amt} điểm!`,
-    };
-  }
-  if (!above.length && kind !== "shield") {
-    p.shield = true;
-    return {
-      kind: "shield",
-      actor: p.name,
-      text: `${p.name} đang dẫn đầu nên nhận Khiên bảo vệ!`,
-    };
-  }
-  if (kind === "shield") {
-    p.shield = true;
-    return { kind, actor: p.name, text: `${p.name} nhận Khiên bảo vệ!` };
-  }
-  const v =
-    target ||
-    (kind === "steal"
-      ? above[above.length - 1]
-      : above[crypto.randomInt(above.length)]);
-  if (v.shield) {
-    v.shield = false;
-    return {
-      kind: "blocked",
-      item: kind, // món bị chặn: steal | swap
-      actor: p.name,
-      victim: v.name,
-      text: `Khiên của ${v.name} đã chặn ${p.name}!`,
-    };
-  }
-  if (kind === "steal") {
-    const amt = Math.round(v.score * 0.1);
-    v.score -= amt;
-    p.score += amt;
-    p.stolen += amt;
-    return {
-      kind,
-      amt,
-      actor: p.name,
-      victim: v.name,
-      text: `${p.name} cướp ${amt} điểm của ${v.name}!`,
-    };
-  }
-  [p.score, v.score] = [v.score, p.score];
-  p.scoredAt = v.scoredAt = Date.now();
-  return {
-    kind,
-    actor: p.name,
-    victim: v.name,
-    text: `${p.name} hoán đổi điểm với ${v.name}!`,
-  };
-}
-
-// hoán đổi: người chơi tự chọn 1 người đang xếp trên mình
-const above = (room, p) => {
-  const list = ranked(room);
-  return list.slice(0, list.indexOf(p));
-};
-const swapList = (room, p) =>
-  above(room, p).map((v, i) => ({
-    name: v.name,
-    skin: v.skin,
-    score: v.score,
-    rank: i + 1,
-    shield: !!v.shield,
-  }));
 
 function tickBoard(room) {
   const list = ranked(room),
@@ -399,8 +317,8 @@ io.on("connection", (socket) => {
       res.left = leftMs(room);
       if (p.chest)
         res.chest = true; // rớt mạng lúc đang chọn rương -> mở lại rương
-      else if (p.swapPick)
-        res.swapPick = swapList(room, p); // rớt mạng lúc đang chọn người hoán đổi
+      else if (p.targetItem)
+        res.targetPick = { item: p.targetItem, list: targetList(room, p, p.targetItem) };
       else res.q = { ...p.view, delay: Math.max(0, p.cur.sentAt - Date.now()) };
     }
     if (room.state === "ended") res.result = endPayload(room, p);
@@ -415,7 +333,7 @@ io.on("connection", (socket) => {
     const now = Date.now();
     if (!p || room.state !== "playing" || now > room.endsAt)
       return ack({ err: "closed" });
-    if (p.chest || p.swapPick || now < p.cur.sentAt || !Number.isInteger(pick))
+    if (p.chest || p.targetItem || now < p.cur.sentAt || !Number.isInteger(pick))
       return ack({ err: "early" }); // chặn trả lời khi chưa hiện câu / đang mở rương
     const ok = pick === p.cur.correctPos,
       correctPos = p.cur.correctPos,
@@ -441,10 +359,7 @@ io.on("connection", (socket) => {
       // 3 rương = 1 rương xui + 2 món tốt ngẫu nhiên
       if (++p.sinceChest > CHEST_GAP && Math.random() < CHEST_CHANCE) {
         p.sinceChest = 0;
-        p.chest = shuffle([
-          "lose",
-          ...shuffle(["steal", "swap", "shield"]).slice(0, 2),
-        ]);
+        p.chest = chestChoices();
       }
     } else {
       p.wrong++;
@@ -479,33 +394,32 @@ io.on("connection", (socket) => {
       return ack({ err: "bad" });
     const item = p.chest[pick];
     p.chest = null;
-    if (item === "swap" && above(room, p).length) {
-      p.swapPick = true;
-      return ack({ item, pick: swapList(room, p) });
+    if (["swap", "attack"].includes(item) && targets(room, p, item).length) {
+      p.targetItem = item;
+      return ack({ item, pick: targetList(room, p, item) });
     } // câu kế tiếp gửi sau khi chọn người
     const event = runEvent(room, p, item);
     feed(room, event);
     ack({ item, event, score: p.score, next: nextQ(p, 1800) }); // 1.8s để xem hào quang món đồ
   });
 
-  socket.on("swap", (name, ack) => {
+  const chooseTarget = (item) => (name, ack) => {
     if (typeof ack !== "function") return;
     const room = rooms.get(socket.data.code),
       p = room?.players.get(socket.data.token);
-    if (
-      !p ||
-      !p.swapPick ||
-      room.state !== "playing" ||
-      Date.now() > room.endsAt
-    )
+    if (!p || room.state !== "playing" || Date.now() > room.endsAt)
       return ack({ err: "closed" });
-    p.swapPick = false;
-    // người được chọn phải còn đứng trên mình; điểm đã đổi trong lúc chọn thì để runEvent tự chọn
-    const target = above(room, p).find((v) => v.name === name);
-    const event = runEvent(room, p, "swap", target);
+    if (p.targetItem !== item) return ack({ err: "early" });
+    const available = targets(room, p, item);
+    const target = available.find(v => v.name === name);
+    if (available.length && !target) return ack({ err: "target", item, pick: targetList(room, p, item) });
+    p.targetItem = null;
+    const event = runEvent(room, p, item, target);
     feed(room, event);
     ack({ event, score: p.score, next: nextQ(p, 1500) });
-  });
+  };
+  socket.on("swap", chooseTarget("swap"));
+  socket.on("attack", chooseTarget("attack"));
 
   socket.on("disconnect", () => {
     const room = rooms.get(socket.data.code),

@@ -71,6 +71,8 @@ const Sound = (() => {
   };
   SFX.streak5 = SFX.streak;
   SFX.lose = SFX.hurt;
+  SFX.bonus = SFX.correct;
+  SFX.attack = SFX.steal;
 
   // ---- nhạc nền: vòng 8 ô nhịp C - G - Am - F, mỗi bước = 1 móc đơn ----
   const MEL = [

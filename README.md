@@ -1,6 +1,8 @@
 # Duck Racer
 
-Tối đa **30 người chơi/nhóm mỗi phòng**. Luật câu hỏi, điểm, rương và ván 3 phút giữ nguyên. Host hiển thị top 10 trên 10 làn đua, hạng 11–30 ở bảng đuổi theo có thể cuộn; điện thoại hiển thị top 8 hoặc top 7 + chính mình.
+Tối đa **30 người chơi/nhóm mỗi phòng**, mỗi ván mặc định 3 phút. Host hiển thị top 10 trên 10 làn đua, hạng 11–30 ở bảng đuổi theo có thể cuộn; điện thoại hiển thị top 8 hoặc top 7 + chính mình.
+
+Rương có **7 loại kết quả**: cướp 10% điểm người ngay trên, hoán đổi với người xếp trên, Khiên, rương xui mất 10%, **nhân đôi điểm hiện tại**, **cộng 10% điểm hiện tại**, và **chọn bất kỳ đối thủ để họ mất 10% điểm** (không chuyển điểm cho người tấn công). Khiên chặn một lần cướp/hoán đổi/tấn công; không chặn rương xui và không cộng dồn. Điểm phần trăm được làm tròn đến số nguyên. Mỗi lượt vẫn có 3 rương: 1 rương xui + 2 loại tốt khác nhau được chọn từ 6 loại tốt. Khi cần chọn đối thủ, có 10 giây để chọn, hết giờ sẽ tự chọn; mất kết nối có thể vào lại để tiếp tục chọn. Không có đối thủ phù hợp thì nhận Khiên.
 
 ```powershell
 npm install
@@ -57,6 +59,8 @@ Dừng server cũ rồi chạy `npm run tunnel`; giữ tiến trình `cloudflare
 Máy tính của bạn lúc này chỉ mở màn hình host, không cần chạy Node.js/tunnel. Server restart hoặc redeploy sẽ mất phòng và kết quả. [Gói Free](https://render.com/docs/free) ngủ sau 15 phút không có lưu lượng, mất khoảng một phút để bật lại và có thể restart bất kỳ lúc nào; nếu tổ chức sự kiện cần ổn định, dùng instance trả phí và tránh deploy giữa ván.
 
 ## Kiểm tra 30 người chơi
+
+Chạy `npm run test:chests` để kiểm tra cách tính điểm rương, Khiên, danh sách đối thủ và luồng chọn/vào lại qua Socket.IO (test dùng server riêng với rương cố định, không ảnh hưởng game đang chạy).
 
 Terminal 1 (cổng riêng để không ảnh hưởng game đang chạy):
 
