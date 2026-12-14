@@ -137,7 +137,8 @@ input:focus { border-color: var(--duck-d); background: #fff; }
   #boardBtn[aria-expanded="true"] { background: #fff6cf; box-shadow: 0 0 0 3px var(--duck-d); }
   #game .board { display: none; position: fixed; z-index: 8; top: 84px; left: 12px; right: 12px; height: min(430px, 62dvh); margin: 0; box-shadow: 0 14px 40px rgba(26, 30, 64, .35); }
   #game.board-open .board { display: flex; }
-  #feed { position: fixed; z-index: 9; top: 84px; }
+  /* Giữ riêng một hàng cho toast để câu hỏi luôn nằm bên dưới, kể cả thông báo dài. */
+  #feed { position: relative; z-index: 9; top: auto; left: auto; right: auto; flex: none; min-height: 44px; margin: 0 -8px 16px; }
   .toast1 { position: fixed; z-index: 9; inset: 32% 16px auto; height: 120px; border-radius: 24px; box-shadow: 0 10px 30px rgba(196, 127, 0, .35); }
 }
 @media (max-width: 420px) {
@@ -238,6 +239,7 @@ input:focus { border-color: var(--duck-d); background: #fff; }
 <section id="game" class="view">
   <div class="hud"><div class="me mine"></div><div class="pill"><svg class="ic gold"><use href="icons.svg#i-star"/></svg> <span id="score">0</span></div><div class="pill"><svg class="ic"><use href="icons.svg#i-flag-checkered"/></svg> <span id="rank">-</span></div><div class="pill"><svg class="ic blue"><use href="icons.svg#i-timer"/></svg> <span id="time">3:00</span></div><button class="sound-btn" id="boardBtn" aria-label="Xem bảng xếp hạng" aria-expanded="false"><svg class="ic gold"><use href="icons.svg#i-trophy"/></svg></button><button class="sound-btn" id="snd"></button></div>
   <div class="bar"><div id="bar"></div></div>
+  <div id="feed"></div>
   <div class="card qcard">
     <div id="qtext"></div>
     <div id="opts"></div>
@@ -249,7 +251,6 @@ input:focus { border-color: var(--duck-d); background: #fff; }
     <div class="bhead"><svg class="ic gold"><use href="icons.svg#i-trophy"/></svg> Bảng xếp hạng</div>
     <div id="rows"></div>
   </div>
-  <div id="feed"></div>
   <div class="toast1" aria-live="polite"><span><svg class="ic"><use href="icons.svg#i-crown"/></svg> Bạn lên Top 1!</span></div>
 </section>
 
